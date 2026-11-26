@@ -75,8 +75,8 @@ export const IntroModal: React.FC<IntroModalProps> = ({
               </div>
               <div className="flex items-center gap-1.5">
                 <span className="w-3 h-3 rounded-full bg-[#121212]" />
-                <span className="w-3 h-3 rounded-full bg-[#2454FF]" />
-                <span className="w-3 h-3 rounded-full bg-[#D4FF32]" />
+                <span className="w-3 h-3 rounded-full bg-[#6b6a66]" />
+                <span className="w-3 h-3 rounded-full bg-[#E5E3DD] border border-black/15" />
               </div>
             </div>
 
@@ -86,11 +86,11 @@ export const IntroModal: React.FC<IntroModalProps> = ({
                   Editorial & Minimal
                 </span>
               </div>
-              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#121212] group-hover:text-[#2454FF] transition-colors">
+              <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-[#121212] group-hover:text-[#484744] transition-colors">
                 INTERNACIONAL
               </h3>
               <p className="mt-2 text-sm text-[#585754] leading-relaxed">
-                Warm travertine, high-contrast ink typography, quiet motion, and restrained single-accent discipline.
+                Warm travertine, high-contrast ink typography, quiet motion, and sober monochrome discipline.
               </p>
             </div>
 
@@ -109,8 +109,8 @@ export const IntroModal: React.FC<IntroModalProps> = ({
             onMouseLeave={() => setHoveredMode(null)}
             className={`group relative text-left p-6 sm:p-8 rounded-[24px] border transition-all duration-300 flex flex-col justify-between h-72 sm:h-80 cursor-pointer overflow-hidden ${
               hoveredMode === 'latam'
-                ? 'bg-[#0D5C46] text-white border-[#0D5C46] shadow-xl translate-y-[-4px]'
-                : 'bg-[#F9F4EB] border-black/10 hover:border-[#0D5C46]'
+                ? 'bg-[#1a401d] text-white border-[#1a401d] shadow-xl translate-y-[-4px]'
+                : 'bg-[#F9F4EB] border-black/10 hover:border-[#1a401d]'
             }`}
           >
             {/* Visual preview strip with Latam Icon */}
@@ -122,7 +122,7 @@ export const IntroModal: React.FC<IntroModalProps> = ({
                 </span>
               </div>
               <div className="flex items-center gap-1.5">
-                <span className="w-3 h-3 rounded-full bg-[#0D5C46]" />
+                <span className="w-3 h-3 rounded-full bg-[#1a401d]" />
                 <span className="w-3 h-3 rounded-full bg-[#E85338]" />
                 <span className="w-3 h-3 rounded-full bg-[#F6D332]" />
               </div>
@@ -153,7 +153,7 @@ export const IntroModal: React.FC<IntroModalProps> = ({
             }`}>
               <span>Enter Latam</span>
               <span className={`w-8 h-8 rounded-full flex items-center justify-center group-hover:translate-x-1 transition-transform ${
-                hoveredMode === 'latam' ? 'bg-[#F6D332] text-[#0D5C46]' : 'bg-black text-white'
+                hoveredMode === 'latam' ? 'bg-[#F6D332] text-[#1a401d]' : 'bg-black text-white'
               }`}>
                 <ArrowRight className="w-4 h-4" />
               </span>

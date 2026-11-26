@@ -17,6 +17,8 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
   const [flippedCardId, setFlippedCardId] = useState<string | null>(null);
   const t = getTranslation(mode);
   const isLatam = mode === 'latam';
+  const craftAccentColor = isLatam ? '#9faf23' : '#FFFFFF';
+  const craftRingColor = isLatam ? '#00E5FF' : 'rgba(255, 255, 255, 0.55)';
 
   // Core services
   const coreServices = SERVICES.slice(0, 4);
@@ -74,7 +76,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
             style={{
               backgroundColor: isLatam ? latamBg : '#1A1A1A',
               color: '#FFFFFF',
-              borderColor: isLatam ? 'transparent' : 'rgba(255, 255, 255, 0.18)',
+              borderColor: isLatam ? 'rgba(255, 255, 255, 0.16)' : 'rgba(255, 255, 255, 0.18)',
             }}
             className="absolute inset-0 [backface-visibility:hidden] p-5 sm:p-8 rounded-[24px] sm:rounded-[32px] border flex flex-col justify-between shadow-lg select-none transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-1"
           >
@@ -110,7 +112,11 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
 
             {/* Front Bottom: Arrow indicator */}
             <div className="pt-4 flex items-center justify-end text-xs font-bold text-white">
-              <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-sm group-hover:translate-x-1 group-hover:bg-white/25 transition-all text-[#8ee000]">
+              <span
+                className={`w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-sm group-hover:translate-x-1 group-hover:bg-white/25 transition-all ${
+                  isLatam ? 'text-[#F6D332]' : 'text-white'
+                }`}
+              >
                 →
               </span>
             </div>
@@ -207,7 +213,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
                 width="360"
                 height="360"
                 rx="24"
-                stroke="#4ade26"
+                stroke={craftAccentColor}
                 strokeWidth="2"
                 strokeDasharray="1440"
                 style={{
@@ -246,7 +252,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
               />
               <path
                 d="M 50 280 C 120 180, 200 320, 350 140"
-                stroke="#4ade26"
+                stroke={craftAccentColor}
                 strokeWidth="2.5"
                 strokeLinecap="round"
                 strokeDasharray="480"
@@ -275,7 +281,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
                 cx="50"
                 cy="280"
                 r="4"
-                fill="#4ade26"
+                fill={craftAccentColor}
                 style={{
                   transform: hoveredPhoto1 ? 'scale(1)' : 'scale(0)',
                   transition: 'transform 300ms ease 400ms',
@@ -285,7 +291,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
                 cx="350"
                 cy="140"
                 r="4"
-                fill="#4ade26"
+                fill={craftAccentColor}
                 style={{
                   transform: hoveredPhoto1 ? 'scale(1)' : 'scale(0)',
                   transition: 'transform 300ms ease 500ms',
@@ -295,7 +301,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
           </div>
 
           {/* Service 01: UX / UI Design */}
-          {renderServiceCard(coreServices[0], 0, '#0D5C46')}
+          {renderServiceCard(coreServices[0], 0, '#1a401d')}
 
           {/* Service 02: Web Design & Themes */}
           {renderServiceCard(coreServices[1], 1, '#E85338')}
@@ -330,7 +336,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
                 cx="200"
                 cy="200"
                 r="130"
-                stroke="#00E5FF"
+                stroke={craftRingColor}
                 strokeWidth="1.5"
                 strokeDasharray="820"
                 style={{
@@ -343,7 +349,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
                 cx="200"
                 cy="200"
                 r="70"
-                stroke="#4ade26"
+                stroke={craftAccentColor}
                 strokeWidth="2"
                 strokeDasharray="440"
                 style={{
@@ -382,7 +388,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
               />
               <path
                 d="M 60 90 L 60 60 L 90 60"
-                stroke="#4ade26"
+                stroke={craftAccentColor}
                 strokeWidth="3"
                 strokeDasharray="60"
                 style={{
@@ -393,7 +399,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
               />
               <path
                 d="M 310 60 L 340 60 L 340 90"
-                stroke="#4ade26"
+                stroke={craftAccentColor}
                 strokeWidth="3"
                 strokeDasharray="60"
                 style={{
@@ -404,7 +410,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
               />
               <path
                 d="M 60 310 L 60 340 L 90 340"
-                stroke="#4ade26"
+                stroke={craftAccentColor}
                 strokeWidth="3"
                 strokeDasharray="60"
                 style={{
@@ -415,7 +421,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
               />
               <path
                 d="M 310 340 L 340 340 L 340 310"
-                stroke="#4ade26"
+                stroke={craftAccentColor}
                 strokeWidth="3"
                 strokeDasharray="60"
                 style={{
@@ -428,7 +434,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
                 cx="200"
                 cy="200"
                 r="6"
-                fill="#4ade26"
+                fill={craftAccentColor}
                 style={{
                   transform: hoveredPhoto2 ? 'scale(1)' : 'scale(0)',
                   transition: 'transform 300ms ease 400ms',
@@ -454,7 +460,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
 
           <MagneticPillButton
             onClick={onContactClick}
-            variant={isLatam ? 'latam' : 'accent'}
+            variant={isLatam ? 'latam-accent' : 'accent'}
             size="md"
           >
             {isLatam ? 'Hablar de un proyecto' : 'Discuss a project'}

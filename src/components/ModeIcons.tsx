@@ -39,8 +39,9 @@ export const BritishFlagIcon: React.FC<{ className?: string }> = ({ className = 
 };
 
 /**
- * South America continent vector icon for LATAM mode.
- * Clean, unmistakable silhouette of Sudamérica.
+ * Latin America continent vector icon for LATAM mode.
+ * Recognizable silhouette spanning Mexico (Baja & Yucatan), Central America,
+ * Caribbean (Cuba), and South America down to Patagonia.
  */
 export const LatamIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h-4' }) => {
   return (
@@ -50,9 +51,10 @@ export const LatamIcon: React.FC<{ className?: string }> = ({ className = 'w-4 h
       className={`${className} shrink-0 inline-block`}
       aria-hidden="true"
     >
-      <path
-        d="M7.8 3.2C8.6 3 9.8 2.5 11.2 2.3C13.2 2 15 2.6 16.5 3.6C17.6 4.3 18.8 5.6 19.8 7.3C20.6 8.7 20.9 10.1 20.7 11.2C20.4 12.6 19.4 14.1 18.2 15.4C17.3 16.4 16.3 17.5 15.6 18.8C15 19.9 14.1 21.2 13.3 22.1C13 22.5 12.5 22.8 12.1 22.8C11.7 22.8 11.4 22.4 11.3 21.9C11.1 20.6 11.5 19.4 11.4 17.8C11.3 16.5 10.8 15.3 10.3 14.1C9.6 12.7 8.9 11.5 8.1 10.4C7.4 9.4 6.8 8.4 6.8 7.2C6.8 5.8 7.2 4.3 7.8 3.2Z"
-      />
+      {/* Mainland: Mexico -> Central America -> South America */}
+      <path d="M1.3 2.1C2.9 1.9 4.7 2.0 5.9 2.3C6.6 2.5 7.3 3.3 7.2 4.1C7.1 4.6 6.8 5.0 7.1 5.1C7.7 5.2 8.2 4.6 8.8 4.7C9.3 4.8 9.5 5.3 9.2 5.9C9.0 6.2 9.4 6.4 9.8 6.7C10.2 7.0 10.1 7.6 10.5 8.1C10.8 8.4 11.3 8.5 11.6 8.3C12.0 7.9 12.6 7.4 13.5 7.4C14.7 7.4 15.9 7.8 17.0 8.5C18.2 9.2 19.6 10.0 20.8 10.9C21.6 11.5 22.1 12.2 21.8 13.1C21.4 14.1 20.5 15.1 19.5 16.0C18.5 16.9 17.4 17.7 16.5 18.7C15.7 19.7 15.2 21.0 14.5 22.1C14.1 22.7 13.6 23.1 13.1 23.0C12.6 22.9 12.4 22.3 12.4 21.5C12.4 20.0 12.4 18.2 12.1 16.6C11.9 15.5 11.2 14.8 10.5 14.0C9.8 13.2 9.4 12.2 9.5 11.3C9.6 10.5 10.3 9.9 10.2 9.5C10.1 9.2 9.5 9.2 9.0 8.8C8.3 8.3 7.7 7.6 6.8 7.2C5.8 6.7 4.7 6.3 3.9 5.5C3.5 5.1 3.3 4.6 3.1 4.6C2.9 4.6 2.8 5.2 2.4 5.2C1.9 5.2 1.5 4.4 1.3 3.6C1.1 3.0 1.0 2.2 1.3 2.1Z" />
+      {/* Caribbean / Cuba */}
+      <path d="M9.6 3.9C10.4 3.7 11.4 3.9 12.2 4.3C12.4 4.4 12.3 4.8 11.9 4.8C11.1 4.8 10.3 4.6 9.6 4.4C9.3 4.3 9.3 4.0 9.6 3.9Z" />
     </svg>
   );
 };

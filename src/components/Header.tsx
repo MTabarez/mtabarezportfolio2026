@@ -50,10 +50,19 @@ export const Header: React.FC<HeaderProps> = ({
 
   return (
     <header
-      className={`z-40 transition-all duration-300 ${
+      style={
         isScrolled
-          ? 'fixed top-3 inset-x-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-[92%] md:max-w-[920px] rounded-full bg-[var(--bg-main)]/90 backdrop-blur-md shadow-md opacity-80 hover:opacity-100'
-          : 'sticky top-0 w-full bg-[var(--nav-bg)] opacity-100'
+          ? {
+              backgroundColor: 'var(--nav-scrolled-bg)',
+              backdropFilter: 'blur(32px) saturate(180%)',
+              WebkitBackdropFilter: 'blur(32px) saturate(180%)',
+            }
+          : undefined
+      }
+      className={`z-40 transition-all duration-300 opacity-100 ${
+        isScrolled
+          ? 'fixed top-3 inset-x-4 md:inset-x-auto md:left-1/2 md:-translate-x-1/2 md:w-[92%] md:max-w-[920px] rounded-full shadow-[0_12px_36px_-10px_rgba(0,0,0,0.22)]'
+          : 'sticky top-0 w-full bg-[var(--nav-bg)]'
       }`}
     >
       {/* Skip-to-content accessibility link */}
@@ -77,7 +86,13 @@ export const Header: React.FC<HeaderProps> = ({
           className="text-base sm:text-lg font-black tracking-tight text-[var(--text-primary)] hover:opacity-80 transition-all whitespace-nowrap"
         >
           {isScrolled ? (
-            <span className="w-8 h-8 rounded-full bg-[#9faf23] text-[#121212] flex items-center justify-center text-xs font-black tracking-wider shadow-sm">
+            <span
+              className={`w-8 h-8 rounded-full flex items-center justify-center text-xs font-black tracking-wider shadow-sm transition-colors duration-300 ${
+                activeMode === 'latam'
+                  ? 'bg-[#1a401d] text-[#F6D332]'
+                  : 'bg-[#121212] text-white dark:bg-[#F6F4EE] dark:text-[#121212]'
+              }`}
+            >
               MT
             </span>
           ) : (
@@ -98,8 +113,8 @@ export const Header: React.FC<HeaderProps> = ({
                 href={`#${item.id}`}
                 className={`uppercase tracking-wider text-xs font-black transition-all duration-200 select-none ${
                   isActive
-                    ? 'bg-[var(--text-primary)] text-[var(--bg-main)] rounded-full px-4 py-1.5 shadow-xs'
-                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] px-1 py-1'
+                    ? 'bg-[var(--text-primary)] text-[var(--bg-main)] rounded-full px-4 py-1.5 shadow-xs focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-main)]'
+                    : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)] px-2 py-1 rounded-full focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-[var(--accent-main)]'
                 }`}
               >
                 {item.label}
@@ -114,16 +129,17 @@ export const Header: React.FC<HeaderProps> = ({
           <div
             role="group"
             aria-label="Design system visual mode"
-            className="hidden md:flex p-1 rounded-full bg-[var(--card-surface)]/20 items-center text-xs font-bold shadow-xs"
+            className="hidden md:flex p-1 rounded-full bg-black/[0.06] dark:bg-white/10 items-center text-xs font-bold"
           >
             {/* INTL (British Flag Icon) */}
             <button
+              type="button"
               onClick={() => onToggleMode('international')}
               aria-pressed={activeMode === 'international'}
               title="INTL: English language, editorial contrast, restrained palette"
-              className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap uppercase tracking-wider font-extrabold ${
+              className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-all duration-200 cursor-pointer whitespace-nowrap uppercase tracking-wider font-extrabold ${
                 activeMode === 'international'
-                  ? 'bg-[#9faf23] text-[#121212] shadow-xs'
+                  ? 'bg-[#121212] text-white dark:bg-[#F6F4EE] dark:text-[#121212] shadow-xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >
@@ -131,14 +147,15 @@ export const Header: React.FC<HeaderProps> = ({
               <span>INTL</span>
             </button>
 
-            {/* LATAM (Stylized Latin America / Sol Icon) */}
+            {/* LATAM (Latin America Map Icon) */}
             <button
+              type="button"
               onClick={() => onToggleMode('latam')}
               aria-pressed={activeMode === 'latam'}
               title="LATAM: Idioma Español, paleta cálida latinoamericana, bloques de color sólido"
-              className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-all cursor-pointer whitespace-nowrap uppercase tracking-wider font-extrabold ${
+              className={`px-3 py-1.5 rounded-full flex items-center gap-1.5 transition-all duration-200 cursor-pointer whitespace-nowrap uppercase tracking-wider font-extrabold ${
                 activeMode === 'latam'
-                  ? 'bg-[#9faf23] text-[#121212] shadow-xs'
+                  ? 'bg-[#1a401d] text-white shadow-xs'
                   : 'text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
               }`}
             >

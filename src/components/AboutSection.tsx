@@ -18,8 +18,8 @@ export const AboutSection: React.FC<AboutSectionProps> = ({
   const [isHovered, setIsHovered] = useState(false);
   const t = getTranslation(mode);
 
-  // Single accessible warm yellowish accent green strictly matching buttons and site branding
-  const LINE_COLOR = '#9faf23';
+  // Monochrome white line art in INTL mode, warm olive green in LATAM mode
+  const LINE_COLOR = mode === 'latam' ? '#9faf23' : '#FFFFFF';
 
   return (
     <section id="about" className="py-20 sm:py-32 scroll-mt-20">

@@ -13,7 +13,7 @@ export const DataSection: React.FC<DataSectionProps> = ({ mode }) => {
       unit: 'Years',
       label: 'Digital Design Experience',
       detail: 'Designing web platforms and intuitive e-commerce themes for international clients.',
-      accent: mode === 'latam' ? '#0D5C46' : '#121212',
+      accent: mode === 'latam' ? '#1a401d' : '#121212',
       icon: Award,
     },
     {

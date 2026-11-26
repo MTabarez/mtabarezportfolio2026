@@ -11,17 +11,17 @@ export const WordHoverEffect: React.FC<WordHoverEffectProps> = ({ mode }) => {
   const t = getTranslation(mode);
 
   const words = mode === 'latam' ? [
-    { text: 'Diseño', intlColor: '#2454FF', latamColor: '#0D5C46' },
-    { text: 'Experiencia', intlColor: '#D4FF32', latamColor: '#E85338' },
-    { text: 'Interfaz', intlColor: '#121212', latamColor: '#1E4BB8' },
-    { text: 'Interacción', intlColor: '#2454FF', latamColor: '#EE9E18' },
-    { text: 'Sistemas', intlColor: '#121212', latamColor: '#F6D332' },
+    { text: 'Diseño', intlColor: 'var(--text-primary)', latamColor: '#1a401d' },
+    { text: 'Experiencia', intlColor: '#484744', latamColor: '#E85338' },
+    { text: 'Interfaz', intlColor: 'var(--text-primary)', latamColor: '#1E4BB8' },
+    { text: 'Interacción', intlColor: '#6B6A66', latamColor: '#EE9E18' },
+    { text: 'Sistemas', intlColor: 'var(--text-primary)', latamColor: '#F6D332' },
   ] : [
-    { text: 'Design', intlColor: '#2454FF', latamColor: '#0D5C46' },
-    { text: 'Experience', intlColor: '#D4FF32', latamColor: '#E85338' },
-    { text: 'Interface', intlColor: '#121212', latamColor: '#1E4BB8' },
-    { text: 'Interaction', intlColor: '#2454FF', latamColor: '#EE9E18' },
-    { text: 'Systems', intlColor: '#121212', latamColor: '#F6D332' },
+    { text: 'Design', intlColor: 'var(--text-primary)', latamColor: '#1a401d' },
+    { text: 'Experience', intlColor: '#484744', latamColor: '#E85338' },
+    { text: 'Interface', intlColor: 'var(--text-primary)', latamColor: '#1E4BB8' },
+    { text: 'Interaction', intlColor: '#6B6A66', latamColor: '#EE9E18' },
+    { text: 'Systems', intlColor: 'var(--text-primary)', latamColor: '#F6D332' },
   ];
 
   return (
@@ -32,6 +32,12 @@ export const WordHoverEffect: React.FC<WordHoverEffectProps> = ({ mode }) => {
           {words.map((item, index) => {
             const isHovered = hoveredWord === item.text;
             const targetColor = mode === 'latam' ? item.latamColor : item.intlColor;
+            const hoveredTextColor =
+              targetColor === 'var(--text-primary)'
+                ? 'var(--bg-main)'
+                : targetColor === '#F6D332' || targetColor === '#EE9E18'
+                  ? '#121212'
+                  : '#FFFFFF';
 
             return (
               <React.Fragment key={item.text}>
@@ -40,11 +46,7 @@ export const WordHoverEffect: React.FC<WordHoverEffectProps> = ({ mode }) => {
                   onMouseLeave={() => setHoveredWord(null)}
                   style={{
                     backgroundColor: isHovered ? targetColor : 'transparent',
-                    color: isHovered
-                      ? targetColor === '#F6D332' || targetColor === '#D4FF32'
-                        ? '#121212'
-                        : '#FFFFFF'
-                      : 'inherit',
+                    color: isHovered ? hoveredTextColor : 'inherit',
                   }}
                   className="inline-block px-2 sm:px-3 py-0.5 rounded-xl cursor-default transition-all duration-200 select-none underline decoration-[var(--card-border)] decoration-2 underline-offset-8 hover:decoration-transparent"
                 >

@@ -101,9 +101,11 @@ export const DraggablePersonalCard: React.FC<DraggablePersonalCardProps> = ({ mo
         <button
           onClick={handleCopyEmail}
           aria-label="Copiar email de Marianne Tabarez al portapapeles"
-          className="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black text-white hover:bg-[#1c8517] text-xs font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black"
+          className={`inline-flex items-center gap-1.5 px-3 py-1.5 rounded-full bg-black text-white ${
+            mode === 'latam' ? 'hover:bg-[#1a401d]' : 'hover:bg-[#3A3936]'
+          } text-xs font-bold transition-colors cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-black`}
         >
-          {copied ? <Check className="w-3 h-3 text-[#4ade26]" /> : <Copy className="w-3 h-3" />}
+          {copied ? <Check className={`w-3 h-3 ${mode === 'latam' ? 'text-[#9faf23]' : 'text-white'}`} /> : <Copy className="w-3 h-3" />}
           <span>{copied ? t.callingCard.copied : t.callingCard.copyEmail}</span>
         </button>
 
@@ -141,10 +143,18 @@ export const DraggablePersonalCard: React.FC<DraggablePersonalCardProps> = ({ mo
           }}
           className="absolute -top-12 right-2 sm:-top-14 sm:right-0 z-40"
         >
-          <div className="relative bg-[#5c9c0b] text-white text-[11px] font-black uppercase tracking-wider py-1.5 px-3.5 rounded-2xl shadow-xl flex items-center gap-1.5 animate-bounce">
+          <div
+            className={`relative text-[11px] font-black uppercase tracking-wider py-1.5 px-3.5 rounded-2xl shadow-xl flex items-center gap-1.5 animate-bounce transition-colors ${
+              mode === 'latam' ? 'bg-[#1a401d] text-[#F6D332]' : 'bg-[#121212] text-white'
+            }`}
+          >
             <Move className="w-3.5 h-3.5" />
             <span>{t.callingCard.takeCard}</span>
-            <span className="absolute -bottom-1.5 right-6 w-3 h-3 bg-[#5c9c0b] rotate-45 rounded-xs" />
+            <span
+              className={`absolute -bottom-1.5 right-6 w-3 h-3 rotate-45 rounded-xs ${
+                mode === 'latam' ? 'bg-[#1a401d]' : 'bg-[#121212]'
+              }`}
+            />
           </div>
         </div>
 
@@ -155,7 +165,9 @@ export const DraggablePersonalCard: React.FC<DraggablePersonalCardProps> = ({ mo
         >
           <a
             href="#contact"
-            className="text-2xl sm:text-3xl font-black tracking-tight text-[#121212] hover:text-[#5c9c0b] transition-colors flex items-center gap-2 cursor-pointer"
+            className={`text-2xl sm:text-3xl font-black tracking-tight text-[#121212] ${
+              mode === 'latam' ? 'hover:text-[#1a401d]' : 'hover:opacity-65'
+            } transition-all flex items-center gap-2 cursor-pointer`}
           >
             <span>Escríbeme</span>
             <span className="text-xl">↗</span>
@@ -187,7 +199,7 @@ export const DraggablePersonalCard: React.FC<DraggablePersonalCardProps> = ({ mo
               card2Taken ? 'z-45 shadow-2xl' : 'z-20'
             }`}
           >
-            {renderCardContent('UX / UI Architect · 02', 'bg-[#5c9c0b]')}
+            {renderCardContent('UX / UI Architect · 02', mode === 'latam' ? 'bg-[#1a401d]' : 'bg-[#121212]')}
           </motion.div>
         )}
 
@@ -212,7 +224,7 @@ export const DraggablePersonalCard: React.FC<DraggablePersonalCardProps> = ({ mo
             card1Taken ? 'z-50 shadow-2xl' : 'z-30'
           }`}
         >
-          {renderCardContent('UX / UI Architect · 01', 'bg-[#5c9c0b]')}
+          {renderCardContent('UX / UI Architect · 01', mode === 'latam' ? 'bg-[#1a401d]' : 'bg-[#121212]')}
         </motion.div>
       </div>
     </div>

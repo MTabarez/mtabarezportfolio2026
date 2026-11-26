@@ -1,4 +1,5 @@
 @import "tailwindcss";
+@custom-variant dark (&:where([data-theme="dark"], [data-theme="dark"] *));
 
 @layer base {
   :root {
@@ -11,81 +12,99 @@
     --radius-xl: 40px;
     --radius-pill: 9999px;
 
-    /* Base International Theme (Refined High-End Architectural Editorial) */
+    /* Base International Theme (Strictly Sober Monochrome Editorial — No Colors) */
     --bg-main: #F6F4EE;
     --text-primary: #121212;
-    --text-secondary: #585754;
-    --text-tertiary: #848480;
+    --text-secondary: #484744;
+    --text-tertiary: #6b6a66;
     --card-surface: #FFFFFF;
-    --card-border: rgba(18, 18, 18, 0.09);
-    --card-hover-border: rgba(18, 18, 18, 0.25);
-    --accent-main: #9faf23;
-    --accent-contrast: #121212;
-    --accent-secondary: #9faf23;
-    --accent-secondary-text: #121212;
+    --card-border: rgba(18, 18, 18, 0.10);
+    --card-hover-border: rgba(18, 18, 18, 0.35);
+    --accent-main: #121212;
+    --accent-contrast: #FFFFFF;
+    --accent-secondary: #484744;
+    --accent-secondary-text: #FFFFFF;
     --hero-sticker-bg: #121212;
     --hero-sticker-text: #FFFFFF;
-    --nav-bg: rgba(246, 244, 238, 0.90);
+    --nav-bg: rgba(246, 244, 238, 0.94);
+    --nav-scrolled-bg: rgba(246, 244, 238, 0.90);
     --footer-bg: #121212;
     --footer-text: #F6F4EE;
     --footer-card-bg: #1A1A1A;
     --btn-primary-bg: #121212;
     --btn-primary-text: #FFFFFF;
-    --btn-primary-hover-bg: #9faf23;
-    --btn-primary-hover-text: #121212;
+    --btn-primary-hover-bg: #2A2A28;
+    --btn-primary-hover-text: #FFFFFF;
     
     /* Layout */
     --max-content-width: 1440px;
   }
 
-  /* LATAM Visual Mode: Clean #f2f2f2 background as requested, solid Latin American accent blocks */
+  /* LATAM Visual Mode: Clean #f2f2f2 background, deep forest green #1a401d and solid Latin American accent blocks */
   [data-mode="latam"] {
     --bg-main: #f2f2f2;
     --text-primary: #141312;
     --text-secondary: #4E4C47;
-    --text-tertiary: #78756E;
+    --text-tertiary: #6B6861;
     --card-surface: #FFFFFF;
     --card-border: rgba(20, 19, 18, 0.12);
-    --card-hover-border: #0D5C46;
-    --accent-main: #0D5C46;
+    --card-hover-border: #1a401d;
+    --accent-main: #1a401d;
     --accent-contrast: #FFFFFF;
     --accent-secondary: #E85338;
     --accent-secondary-text: #FFFFFF;
-    --hero-sticker-bg: #0D5C46;
+    --hero-sticker-bg: #1a401d;
     --hero-sticker-text: #F6D332;
-    --nav-bg: rgba(242, 242, 242, 0.92);
-    --footer-bg: #0D5C46;
+    --nav-bg: rgba(242, 242, 242, 0.94);
+    --nav-scrolled-bg: rgba(242, 242, 242, 0.90);
+    --footer-bg: #1a401d;
     --footer-text: #f2f2f2;
-    --footer-card-bg: #094735;
-    --btn-primary-bg: #141312;
+    --footer-card-bg: #143217;
+    --btn-primary-bg: #1a401d;
     --btn-primary-text: #FFFFFF;
-    --btn-primary-hover-bg: #E85338;
-    --btn-primary-hover-text: #FFFFFF;
+    --btn-primary-hover-bg: #9faf23;
+    --btn-primary-hover-text: #121212;
   }
 
-  /* Dark Theme - #1c1c1c as requested (except high contrast) */
+  /* Dark Theme (International — Strictly Sober Monochrome on #1c1c1c) */
   [data-theme="dark"] {
     --bg-main: #1c1c1c;
     --text-primary: #F6F4EE;
-    --text-secondary: #B0AFA9;
-    --text-tertiary: #7E7D77;
+    --text-secondary: #C8C7C2;
+    --text-tertiary: #9E9D97;
     --card-surface: #242424;
     --card-border: rgba(255, 255, 255, 0.12);
-    --card-hover-border: rgba(255, 255, 255, 0.3);
-    --accent-main: #9faf23;
+    --card-hover-border: rgba(255, 255, 255, 0.35);
+    --accent-main: #F6F4EE;
     --accent-contrast: #1c1c1c;
-    --accent-secondary: #9faf23;
+    --accent-secondary: #B0AFA9;
     --accent-secondary-text: #1c1c1c;
-    --hero-sticker-bg: #9faf23;
+    --hero-sticker-bg: #F6F4EE;
     --hero-sticker-text: #1c1c1c;
     --nav-bg: rgba(28, 28, 28, 0.96);
+    --nav-scrolled-bg: rgba(28, 28, 28, 0.92);
     --footer-bg: #141414;
     --footer-text: #F6F4EE;
     --footer-card-bg: #1f1f1f;
     --btn-primary-bg: #F6F4EE;
     --btn-primary-text: #1c1c1c;
-    --btn-primary-hover-bg: #9faf23;
+    --btn-primary-hover-bg: #FFFFFF;
     --btn-primary-hover-text: #1c1c1c;
+  }
+
+  /* Dark Theme + LATAM Mode combined so switching mode in dark theme still shifts palette */
+  [data-theme="dark"][data-mode="latam"] {
+    --accent-main: #9faf23;
+    --accent-contrast: #121212;
+    --accent-secondary: #E85338;
+    --accent-secondary-text: #FFFFFF;
+    --card-hover-border: #9faf23;
+    --hero-sticker-bg: #1a401d;
+    --hero-sticker-text: #F6D332;
+    --nav-scrolled-bg: rgba(20, 44, 22, 0.92);
+    --footer-bg: #1a401d;
+    --footer-text: #F6F4EE;
+    --footer-card-bg: #143217;
   }
 
   /* High Contrast */
@@ -121,8 +140,7 @@
   }
 
   /* Reduced Motion */
-  [data-motion="reduced"] *,
-  @media (prefers-reduced-motion: reduce) {
+  [data-motion="reduced"] * {
     animation-duration: 0.01ms !important;
     animation-iteration-count: 1 !important;
     transition-duration: 0.01ms !important;
@@ -201,22 +219,22 @@
   background: rgba(0, 0, 0, 0.35);
 }
 
-/* Continuous Marquee Animation */
+/* Continuous Seamless Endless Marquee Animation */
 @keyframes marquee {
   0% {
-    transform: translateX(0%);
+    transform: translate3d(0%, 0, 0);
   }
   100% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
 }
 
 @keyframes marquee-reverse {
   0% {
-    transform: translateX(-50%);
+    transform: translate3d(-50%, 0, 0);
   }
   100% {
-    transform: translateX(0%);
+    transform: translate3d(0%, 0, 0);
   }
 }
 

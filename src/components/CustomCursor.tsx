@@ -1,10 +1,12 @@
 import React, { useEffect, useRef, useState } from 'react';
+import { SiteMode } from '../types';
 
 interface CustomCursorProps {
+  mode?: SiteMode;
   reducedMotion?: boolean;
 }
 
-export const CustomCursor: React.FC<CustomCursorProps> = ({ reducedMotion }) => {
+export const CustomCursor: React.FC<CustomCursorProps> = ({ mode = 'international', reducedMotion }) => {
   const [isVisible, setIsVisible] = useState(false);
   const [isPointerDevice, setIsPointerDevice] = useState(false);
 
@@ -86,12 +88,15 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({ reducedMotion }) => 
       className="pointer-events-none fixed inset-0 z-[99999] overflow-hidden select-none transition-opacity duration-200"
       style={{ opacity: isVisible ? 1 : 0 }}
     >
-      {/* 1. Elemento de fondo: Círculo más grande, difuminado y con un color llamativo (chases with lerp) */}
+      {/* 1. Elemento de fondo: halo suave monocromático en INTL, acento colorido en LATAM */}
       <div
         ref={bgRef}
         className="fixed top-0 left-0 w-12 h-12 rounded-full pointer-events-none will-change-transform"
         style={{
-          background: 'radial-gradient(circle, rgba(212, 255, 50, 0.75) 0%, rgba(36, 84, 255, 0.45) 55%, transparent 75%)',
+          background:
+            mode === 'latam'
+              ? 'radial-gradient(circle, rgba(159, 175, 35, 0.72) 0%, rgba(26, 64, 29, 0.38) 55%, transparent 75%)'
+              : 'radial-gradient(circle, rgba(140, 140, 136, 0.32) 0%, rgba(18, 18, 18, 0.12) 55%, transparent 75%)',
           filter: 'blur(7px)',
         }}
       />

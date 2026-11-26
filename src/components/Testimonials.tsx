@@ -14,36 +14,37 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ mode }) => {
 
   // LATAM Mode: Distinct rich colors already from the start!
   const latamColors = [
-    { bg: '#0D5C46', text: '#FFFFFF', sub: 'rgba(255, 255, 255, 0.85)', quote: '#F6D332' },
+    { bg: '#1a401d', text: '#FFFFFF', sub: 'rgba(255, 255, 255, 0.85)', quote: '#F6D332' },
     { bg: '#E85338', text: '#FFFFFF', sub: 'rgba(255, 255, 255, 0.85)', quote: '#F9F4EB' },
     { bg: '#1E4BB8', text: '#FFFFFF', sub: 'rgba(255, 255, 255, 0.85)', quote: '#D4FF32' },
     { bg: '#EE9E18', text: '#121212', sub: '#2E2D2A', quote: '#121212' },
   ];
 
-  // INTERNATIONAL Mode: High-contrast architectural surfaces
+  // INTERNATIONAL Mode: High-contrast strictly monochrome architectural surfaces
   const intlColors = [
-    { bg: '#121212', text: '#FFFFFF', sub: '#A09F9B', quote: '#D4FF32' },
-    { bg: 'var(--card-surface)', text: 'var(--text-primary)', sub: 'var(--text-secondary)', quote: 'var(--accent-main)' },
-    { bg: '#EDEAE3', text: '#121212', sub: '#585754', quote: '#2454FF' },
-    { bg: '#1C1C1A', text: '#FFFFFF', sub: '#999894', quote: '#D4FF32' },
+    { bg: '#121212', text: '#FFFFFF', sub: '#A09F9B', quote: '#E5E3DD' },
+    { bg: 'var(--card-surface)', text: 'var(--text-primary)', sub: 'var(--text-secondary)', quote: 'var(--text-primary)' },
+    { bg: '#EDEAE3', text: '#121212', sub: '#585754', quote: '#121212' },
+    { bg: '#1C1C1A', text: '#FFFFFF', sub: '#999894', quote: '#E5E3DD' },
   ];
 
-  // Sprinkle bomb explosion particles: varying sizes, vibrant colors, trajectories
+  // Sprinkle bomb explosion particles: colorful in LATAM, strictly monochrome silver/ink in INTL
+  const isLatam = mode === 'latam';
   const sprinkleParticles = [
-    { dx: '-60px', dy: '-90px', s: 1.4, rot: '180deg', color: '#D4FF32', size: '20px', symbol: '✦', delay: '0ms' },
-    { dx: '70px', dy: '-110px', s: 1.8, rot: '-220deg', color: '#FF5252', size: '24px', symbol: '★', delay: '40ms' },
-    { dx: '-110px', dy: '-60px', s: 1.2, rot: '320deg', color: '#00E5FF', size: '18px', symbol: '✨', delay: '80ms' },
-    { dx: '120px', dy: '-50px', s: 1.6, rot: '-180deg', color: '#F6D332', size: '22px', symbol: '✦', delay: '20ms' },
-    { dx: '-30px', dy: '-120px', s: 1.3, rot: '240deg', color: '#E85338', size: '16px', symbol: '★', delay: '60ms' },
-    { dx: '40px', dy: '-130px', s: 1.5, rot: '-300deg', color: '#2454FF', size: '20px', symbol: '✦', delay: '100ms' },
+    { dx: '-60px', dy: '-90px', s: 1.4, rot: '180deg', color: isLatam ? '#D4FF32' : '#FFFFFF', size: '20px', symbol: '✦', delay: '0ms' },
+    { dx: '70px', dy: '-110px', s: 1.8, rot: '-220deg', color: isLatam ? '#FF5252' : '#D4D2CC', size: '24px', symbol: '★', delay: '40ms' },
+    { dx: '-110px', dy: '-60px', s: 1.2, rot: '320deg', color: isLatam ? '#00E5FF' : '#8E8D89', size: '18px', symbol: '✨', delay: '80ms' },
+    { dx: '120px', dy: '-50px', s: 1.6, rot: '-180deg', color: isLatam ? '#F6D332' : '#FFFFFF', size: '22px', symbol: '✦', delay: '20ms' },
+    { dx: '-30px', dy: '-120px', s: 1.3, rot: '240deg', color: isLatam ? '#E85338' : '#484744', size: '16px', symbol: '★', delay: '60ms' },
+    { dx: '40px', dy: '-130px', s: 1.5, rot: '-300deg', color: isLatam ? '#2454FF' : '#D4D2CC', size: '20px', symbol: '✦', delay: '100ms' },
     { dx: '-90px', dy: '-100px', s: 1.1, rot: '190deg', color: '#FFFFFF', size: '14px', symbol: '✨', delay: '30ms' },
-    { dx: '95px', dy: '-85px', s: 1.7, rot: '-160deg', color: '#D4FF32', size: '24px', symbol: '★', delay: '70ms' },
-    { dx: '-130px', dy: '-30px', s: 1.2, rot: '280deg', color: '#FF6B8B', size: '16px', symbol: '✦', delay: '90ms' },
-    { dx: '130px', dy: '-25px', s: 1.4, rot: '-260deg', color: '#00E5FF', size: '18px', symbol: '✨', delay: '50ms' },
-    { dx: '0px', dy: '-140px', s: 1.9, rot: '360deg', color: '#F6D332', size: '26px', symbol: '★', delay: '110ms' },
-    { dx: '-50px', dy: '-40px', s: 1.0, rot: '-140deg', color: '#D4FF32', size: '14px', symbol: '✦', delay: '10ms' },
-    { dx: '55px', dy: '-45px', s: 1.2, rot: '200deg', color: '#FF5252', size: '16px', symbol: '✨', delay: '85ms' },
-    { dx: '-75px', dy: '-135px', s: 1.6, rot: '-320deg', color: '#2454FF', size: '22px', symbol: '✦', delay: '65ms' },
+    { dx: '95px', dy: '-85px', s: 1.7, rot: '-160deg', color: isLatam ? '#D4FF32' : '#8E8D89', size: '24px', symbol: '★', delay: '70ms' },
+    { dx: '-130px', dy: '-30px', s: 1.2, rot: '280deg', color: isLatam ? '#FF6B8B' : '#D4D2CC', size: '16px', symbol: '✦', delay: '90ms' },
+    { dx: '130px', dy: '-25px', s: 1.4, rot: '-260deg', color: isLatam ? '#00E5FF' : '#FFFFFF', size: '18px', symbol: '✨', delay: '50ms' },
+    { dx: '0px', dy: '-140px', s: 1.9, rot: '360deg', color: isLatam ? '#F6D332' : '#484744', size: '26px', symbol: '★', delay: '110ms' },
+    { dx: '-50px', dy: '-40px', s: 1.0, rot: '-140deg', color: isLatam ? '#D4FF32' : '#D4D2CC', size: '14px', symbol: '✦', delay: '10ms' },
+    { dx: '55px', dy: '-45px', s: 1.2, rot: '200deg', color: isLatam ? '#FF5252' : '#8E8D89', size: '16px', symbol: '✨', delay: '85ms' },
+    { dx: '-75px', dy: '-135px', s: 1.6, rot: '-320deg', color: isLatam ? '#2454FF' : '#FFFFFF', size: '22px', symbol: '✦', delay: '65ms' },
     { dx: '80px', dy: '-125px', s: 1.3, rot: '270deg', color: '#FFFFFF', size: '18px', symbol: '★', delay: '45ms' },
   ];
 

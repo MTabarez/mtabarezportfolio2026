@@ -195,7 +195,7 @@ export const ScrollLockSection: React.FC<ScrollLockSectionProps> = ({ mode }) =>
                   className={`p-4 rounded-2xl border text-left transition-all duration-300 cursor-pointer ${
                     isActive
                       ? mode === 'latam'
-                        ? 'bg-[#0D5C46] text-[#F6D332] border-[#0D5C46] shadow-md scale-[1.02]'
+                        ? 'bg-[#1a401d] text-[#F6D332] border-[#1a401d] shadow-md scale-[1.02]'
                         : 'bg-[#121212] text-white border-[#121212] shadow-md scale-[1.02]'
                       : 'bg-[var(--bg-main)] border-[var(--card-border)] text-[var(--text-secondary)] hover:text-[var(--text-primary)]'
                   }`}
@@ -255,7 +255,7 @@ export const ScrollLockSection: React.FC<ScrollLockSectionProps> = ({ mode }) =>
                   </span>
                   <span
                     style={{
-                      backgroundColor: mode === 'latam' ? '#0D5C46' : '#121212',
+                      backgroundColor: mode === 'latam' ? '#1a401d' : '#121212',
                       color: mode === 'latam' ? '#F6D332' : '#D4FF32',
                     }}
                     className="px-3.5 py-1.5 rounded-full text-xs font-black tracking-wide"

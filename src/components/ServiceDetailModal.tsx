@@ -105,7 +105,7 @@ export const ServiceDetailModal: React.FC<ServiceDetailModalProps> = ({
                 onClose();
                 onContactClick();
               }}
-              variant="primary"
+              variant={mode === 'latam' ? 'latam' : 'primary'}
             >
               Collaborate on {service.title}
             </MagneticPillButton>

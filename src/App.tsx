@@ -103,7 +103,7 @@ export default function App() {
       <ColorVisionFilters />
 
       {/* Desktop Contextual Cursor */}
-      <CustomCursor reducedMotion={a11ySettings.motion === 'reduced'} />
+      <CustomCursor mode={mode} reducedMotion={a11ySettings.motion === 'reduced'} />
 
       {/* Art-Directed Intro Choice Modal */}
       <IntroModal
@@ -172,7 +172,7 @@ export default function App() {
         <div
           className={`transition-colors duration-500 ${
             mode === 'latam'
-              ? 'bg-[#084232] text-white border-y border-[#084232]'
+              ? 'bg-[#132f15] text-white border-y border-[#1a401d]'
               : 'bg-[#121212] text-white border-y border-[#121212]'
           }`}
         >

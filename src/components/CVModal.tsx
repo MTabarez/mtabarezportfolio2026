@@ -49,7 +49,7 @@ export const CVModal: React.FC<CVModalProps> = ({ isOpen, onClose }) => {
           {/* Top Actions Bar (Hidden on print) */}
           <div className="sticky top-0 z-20 bg-white/95 backdrop-blur-sm border-b border-black/10 px-6 py-4 flex items-center justify-between print:hidden">
             <div className="flex items-center gap-2">
-              <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+              <span className="w-2.5 h-2.5 rounded-full bg-[var(--accent-main)]" />
               <span className="text-xs font-bold uppercase tracking-wider text-neutral-600">
                 Official Curriculum Vitae · Verified Records
               </span>

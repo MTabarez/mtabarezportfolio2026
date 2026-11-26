@@ -104,9 +104,17 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({
         }}
         className="fixed inset-0 sm:inset-auto sm:top-4 sm:right-4 sm:bottom-4 w-full sm:w-[420px] h-full sm:h-[calc(100vh-32px)] bg-[#1c1c1c] text-[#F6F4EE] rounded-none sm:rounded-[36px] p-5 sm:p-6 pt-3 sm:pt-4 flex flex-col justify-between shadow-2xl border-0 sm:border border-white/10 z-50 overflow-hidden"
       >
-        {/* Subtle green ambient glows */}
-        <div className="absolute -top-20 -right-20 w-72 h-72 bg-[#1c8517]/30 rounded-full blur-3xl pointer-events-none" />
-        <div className="absolute -bottom-20 -left-20 w-72 h-72 bg-[#4ade26]/20 rounded-full blur-3xl pointer-events-none" />
+        {/* Ambient glows: forest/gold in LATAM, subtle monochrome light in INTL */}
+        <div
+          className={`absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
+            activeMode === 'latam' ? 'bg-[#1a401d]/65' : 'bg-white/[0.06]'
+          }`}
+        />
+        <div
+          className={`absolute -bottom-20 -left-20 w-72 h-72 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
+            activeMode === 'latam' ? 'bg-[#F6D332]/15' : 'bg-white/[0.04]'
+          }`}
+        />
 
         {/* Sliding Content Container */}
         <div className="relative w-full h-full flex flex-col overflow-hidden">
@@ -158,7 +166,13 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({
                 className="md:hidden group flex items-center justify-between py-2.5 px-3.5 rounded-2xl bg-white/5 hover:bg-white/10 border border-white/10 text-white transition-all text-left cursor-pointer mt-2"
               >
                 <span className="flex items-center gap-2.5">
-                  <span className="w-7 h-7 rounded-full bg-[#1c8517]/30 text-[#4ade26] flex items-center justify-center group-hover:bg-[#1c8517] group-hover:text-white transition-colors shrink-0">
+                  <span
+                    className={`w-7 h-7 rounded-full flex items-center justify-center transition-colors shrink-0 ${
+                      activeMode === 'latam'
+                        ? 'bg-[#9faf23]/30 text-[#9faf23] group-hover:bg-[#9faf23] group-hover:text-[#121212]'
+                        : 'bg-white/15 text-white group-hover:bg-white group-hover:text-[#121212]'
+                    }`}
+                  >
                     <Sliders className="w-3.5 h-3.5" />
                   </span>
                   <span className="font-bold text-xs sm:text-sm">
@@ -188,7 +202,7 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({
                     aria-pressed={activeMode === 'international'}
                     className={`py-1.5 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                       activeMode === 'international'
-                        ? 'bg-[#1c8517] text-white shadow-md'
+                        ? 'bg-white text-[#121212] shadow-md'
                         : 'text-white/70 hover:text-white'
                     }`}
                   >
@@ -203,7 +217,7 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({
                     aria-pressed={activeMode === 'latam'}
                     className={`py-1.5 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                       activeMode === 'latam'
-                        ? 'bg-[#1c8517] text-white shadow-md'
+                        ? 'bg-[#1a401d] text-white border border-white/20 shadow-md'
                         : 'text-white/70 hover:text-white'
                     }`}
                   >
@@ -220,7 +234,11 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({
                     onClose();
                     onOpenCV();
                   }}
-                  className="w-full py-3 px-4 rounded-xl bg-white/10 hover:bg-[#1c8517] text-white flex items-center justify-center gap-2 transition-colors cursor-pointer text-xs font-bold shadow-xs"
+                  className={`w-full py-3 px-4 rounded-xl bg-white/10 text-white flex items-center justify-center gap-2 transition-colors cursor-pointer text-xs font-bold shadow-xs ${
+                    activeMode === 'latam'
+                      ? 'hover:bg-[#1a401d] hover:text-[#F6D332]'
+                      : 'hover:bg-white hover:text-[#121212]'
+                  }`}
                 >
                   <FileText className="w-4 h-4" />
                   <span>Ver curriculum Vitae</span>

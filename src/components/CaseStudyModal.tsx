@@ -77,7 +77,11 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
 
             <div className="absolute bottom-6 left-6 sm:left-10 right-6 flex items-end justify-between">
               <div>
-                <span className="text-xs font-bold uppercase tracking-widest text-[#121212] bg-[#D4FF32] px-3.5 py-1.5 rounded-full shadow-xs">
+                <span
+                  className={`text-xs font-bold uppercase tracking-widest px-3.5 py-1.5 rounded-full shadow-xs ${
+                    isLatam ? 'text-[#121212] bg-[#9faf23]' : 'text-[#121212] bg-[#F6F4EE]'
+                  }`}
+                >
                   {category} · {project.year}
                 </span>
                 <h2
@@ -143,7 +147,13 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
             {project.results && project.results.length > 0 && (
               <section className="p-6 sm:p-8 rounded-3xl bg-[var(--bg-main)] border-2 border-[var(--card-border)]">
                 <div className="flex items-center gap-2 mb-6">
-                  <div className="w-8 h-8 rounded-xl bg-emerald-500/20 text-emerald-600 dark:text-emerald-400 flex items-center justify-center">
+                  <div
+                    className={`w-8 h-8 rounded-xl flex items-center justify-center ${
+                      isLatam
+                        ? 'bg-[#1a401d]/15 text-[#1a401d] dark:bg-[#9faf23]/20 dark:text-[#9faf23]'
+                        : 'bg-black/10 text-[#121212] dark:bg-white/15 dark:text-white'
+                    }`}
+                  >
                     <TrendingUp className="w-4 h-4" />
                   </div>
                   <h3 className="text-base sm:text-lg font-black tracking-tight text-[var(--text-primary)]">
@@ -189,7 +199,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
             {improvements && improvements.length > 0 && (
               <section>
                 <div className="flex items-center gap-2 mb-4">
-                  <span className="w-2.5 h-2.5 rounded-full bg-emerald-500" />
+                  <span className={`w-2.5 h-2.5 rounded-full ${isLatam ? 'bg-[#1a401d] dark:bg-[#9faf23]' : 'bg-[var(--text-primary)]'}`} />
                   <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)]">
                     {t.work.improvementsHeading}
                   </h3>
@@ -200,7 +210,13 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                       key={idx}
                       className="p-5 rounded-2xl border border-[var(--card-border)] bg-[var(--bg-main)] flex gap-3.5"
                     >
-                      <span className="w-6 h-6 rounded-full bg-emerald-500 text-white text-xs font-bold flex items-center justify-center shrink-0 mt-0.5">
+                      <span
+                        className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
+                          isLatam
+                            ? 'bg-[#1a401d] text-white dark:bg-[#9faf23] dark:text-[#121212]'
+                            : 'bg-[#121212] text-white dark:bg-[#F6F4EE] dark:text-[#121212]'
+                        }`}
+                      >
                         ✓
                       </span>
                       <p className="text-xs sm:text-sm text-[var(--text-secondary)] leading-relaxed font-medium">

@@ -74,7 +74,11 @@ export const Hero: React.FC<HeroProps> = ({ mode, onExploreWork, onContactClick 
 
                 <div className="absolute bottom-6 left-6 right-6 text-white flex items-end justify-between">
                   <div>
-                    <span className="text-xs font-semibold text-[#8ee000] block mb-1">
+                    <span
+                      className={`text-xs font-semibold block mb-1 ${
+                        mode === 'latam' ? 'text-[#9faf23]' : 'text-white/75'
+                      }`}
+                    >
                       {t.hero.featuredBadge}
                     </span>
                     <h3 className="text-xl sm:text-2xl font-black tracking-tight">
@@ -90,12 +94,16 @@ export const Hero: React.FC<HeroProps> = ({ mode, onExploreWork, onContactClick 
               {/* Floating Pill Sticker: Design Philosophy */}
               <div
                 style={{
-                  backgroundColor: mode === 'latam' ? '#5c9c0b' : 'var(--hero-sticker-bg)',
-                  color: mode === 'latam' ? '#FFFFFF' : 'var(--hero-sticker-text)',
+                  backgroundColor: 'var(--hero-sticker-bg)',
+                  color: 'var(--hero-sticker-text)',
                 }}
-                className="absolute -bottom-6 -left-4 sm:-left-8 px-5 py-3 rounded-full shadow-2xl border border-white/20 flex items-center gap-3 backdrop-blur-md"
+                className="absolute -bottom-6 -left-4 sm:-left-8 px-5 py-3 rounded-full shadow-2xl border border-white/20 flex items-center gap-3 backdrop-blur-md transition-colors duration-300"
               >
-                <span className="w-2.5 h-2.5 rounded-full bg-[#8ee000] animate-pulse" />
+                <span
+                  className={`w-2.5 h-2.5 rounded-full animate-pulse ${
+                    mode === 'latam' ? 'bg-[#9faf23]' : 'bg-white dark:bg-[#121212]'
+                  }`}
+                />
                 <span className="text-xs font-bold">
                   {t.hero.stickerText}
                 </span>

@@ -57,7 +57,7 @@ export const FloatingImageSection: React.FC<FloatingImageSectionProps> = ({
               <div
                 className={`absolute -bottom-6 left-6 sm:left-10 p-5 rounded-2xl border shadow-xl backdrop-blur-md max-w-xs transition-all duration-300 ${
                   mode === 'latam'
-                    ? 'bg-[#0D5C46] text-white border-white/20'
+                    ? 'bg-[#1a401d] text-white border-white/20'
                     : 'bg-[#121212] text-white border-black/10'
                 }`}
               >

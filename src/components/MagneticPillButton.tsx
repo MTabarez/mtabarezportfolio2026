@@ -4,7 +4,7 @@ import { ArrowRight } from 'lucide-react';
 interface MagneticPillButtonProps {
   children: React.ReactNode;
   onClick?: () => void;
-  variant?: 'primary' | 'secondary' | 'accent' | 'latam';
+  variant?: 'primary' | 'secondary' | 'accent' | 'latam' | 'latam-accent';
   className?: string;
   type?: 'button' | 'submit' | 'reset';
   size?: 'sm' | 'md' | 'lg';
@@ -20,47 +20,97 @@ export const MagneticPillButton: React.FC<MagneticPillButtonProps> = ({
 }) => {
   const [isHovered, setIsHovered] = useState(false);
 
-  // Exact brand colors matching user reference image: #9faf23
+  // Sober monochrome for INTL (primary/accent/secondary), expressive green for LATAM
   const variantStyles = {
     primary: {
-      pill: 'bg-[#9faf23] text-[#121212] hover:bg-[#a9bc27] shadow-sm',
-      arrowCircle: 'bg-[#9faf23] text-[#121212] shadow-sm',
+      bg: 'bg-[#121212] group-hover:bg-[#2a2a28] dark:bg-[#F6F4EE] dark:group-hover:bg-white',
+      text: 'text-white dark:text-[#121212]',
+      secondary: '',
     },
     secondary: {
-      pill: 'border border-[var(--card-border)] bg-transparent text-[var(--text-primary)] hover:border-[#9faf23] hover:text-[#9faf23] dark:hover:border-[#9faf23]',
-      arrowCircle: '',
+      bg: '',
+      text: '',
+      secondary:
+        'border border-[var(--card-border)] bg-transparent text-[var(--text-primary)] hover:border-[var(--accent-main)] hover:bg-[var(--accent-main)]/10',
     },
     accent: {
-      pill: 'bg-[#9faf23] text-[#121212] hover:bg-[#a9bc27] shadow-sm',
-      arrowCircle: 'bg-[#9faf23] text-[#121212] shadow-sm',
+      bg: 'bg-[#F6F4EE] group-hover:bg-white',
+      text: 'text-[#121212]',
+      secondary: '',
     },
     latam: {
-      pill: 'bg-[#9faf23] text-[#121212] hover:bg-[#a9bc27] shadow-sm',
-      arrowCircle: 'bg-[#9faf23] text-[#121212] shadow-sm',
+      bg: 'bg-[#9faf23] group-hover:bg-[#a9bc27]',
+      text: 'text-[#121212]',
+      secondary: '',
+    },
+    'latam-accent': {
+      bg: 'bg-[#9faf23] group-hover:bg-[#a9bc27]',
+      text: 'text-[#121212]',
+      secondary: '',
     },
   }[variant];
 
-  // Exact same outer heights and padding across all variants for consistency
-  const sizeStyles = {
+  // Exact geometry:
+  // - Default state: ONE unified pill spanning the ENTIRE outer width [0, W_total] (0px dead space),
+  //   with text + arrow optically centered together and separated by a crisp 8–10px gap.
+  // - Hover state: pill splits cleanly in place into [Symmetrical Text Pill] + 6px gap + [100% round H×H Circle],
+  //   occupying the EXACT same outer width [0, W_total] and height H.
+  const sizeConfig = {
     sm: {
-      pill: 'h-9 px-4 text-xs font-semibold',
-      circle: 'w-9 h-9',
+      pillLayout: 'h-9 px-3.5 text-xs font-semibold',
+      secondaryLayout: 'h-9 px-4 text-xs font-semibold',
+      circleSize: 'w-9 h-9',
       icon: 'w-3.5 h-3.5',
+      gapPx: 6,
+      extendPx: 42, // gapPx (6) + H (36)
+      textRestOffsetPx: 10, // centers [text + 8px + arrow] inside unified pill
+      arrowRestOffsetPx: 13,
     },
     md: {
-      pill: 'h-11 sm:h-12 px-5 sm:px-6 text-xs sm:text-sm font-semibold',
-      circle: 'w-11 h-11 sm:w-12 sm:h-12',
+      pillLayout: 'h-[42px] px-4 text-xs sm:text-sm font-semibold',
+      secondaryLayout: 'h-[42px] px-5 text-xs sm:text-sm font-semibold',
+      circleSize: 'w-[42px] h-[42px]',
       icon: 'w-4 h-4',
+      gapPx: 6,
+      extendPx: 48, // gapPx (6) + H (42)
+      textRestOffsetPx: 11, // centers [text + 10px + arrow] inside unified pill
+      arrowRestOffsetPx: 14,
     },
     lg: {
-      pill: 'h-12 sm:h-14 px-6 sm:px-8 text-sm sm:text-base font-semibold',
-      circle: 'w-12 h-12 sm:w-14 sm:h-14',
-      icon: 'w-4.5 h-4.5',
+      pillLayout: 'h-12 px-5 text-sm sm:text-base font-semibold',
+      secondaryLayout: 'h-12 px-6 text-sm sm:text-base font-semibold',
+      circleSize: 'w-12 h-12',
+      icon: 'w-[18px] h-[18px]',
+      gapPx: 6,
+      extendPx: 54, // gapPx (6) + H (48)
+      textRestOffsetPx: 13, // centers [text + 10px + arrow] inside unified pill
+      arrowRestOffsetPx: 18,
     },
   }[size];
 
-  // Primary, accent, and latam have arrow; secondary NEVER has arrow
+  // Primary, accent, and latam have the detachable arrow; secondary NEVER has an arrow
   const hasArrow = variant !== 'secondary';
+
+  if (!hasArrow) {
+    return (
+      <button
+        type={type}
+        onClick={onClick}
+        className={
+          'inline-flex items-center justify-center rounded-full whitespace-nowrap cursor-pointer select-none outline-none transition-colors duration-200 focus-visible:ring-2 focus-visible:ring-[var(--accent-main)] focus-visible:ring-offset-2 ' +
+          sizeConfig.secondaryLayout +
+          ' ' +
+          variantStyles.secondary +
+          ' ' +
+          className
+        }
+      >
+        <span className="leading-none tracking-normal first-letter:uppercase lowercase inline-block">
+          {children}
+        </span>
+      </button>
+    );
+  }
 
   return (
     <button
@@ -68,50 +118,89 @@ export const MagneticPillButton: React.FC<MagneticPillButtonProps> = ({
       onClick={onClick}
       onMouseEnter={() => setIsHovered(true)}
       onMouseLeave={() => setIsHovered(false)}
-      className={'group relative inline-flex items-center cursor-pointer select-none outline-none transition-all duration-300 ' + className}
+      className={
+        'group relative isolate inline-flex items-center cursor-pointer select-none outline-none rounded-full ' +
+        className
+      }
     >
-      {/* 1. Main Button Pill (Encloses text + resting arrow inside in default state) */}
+      {/* 1. Text Pill (fixed layout dimensions; outer width never changes) */}
       <span
-        className={'relative z-10 inline-flex items-center justify-center rounded-full transition-all duration-300 ' + variantStyles.pill + ' ' + sizeStyles.pill}
+        className={
+          'relative inline-flex items-center justify-center whitespace-nowrap ' +
+          sizeConfig.pillLayout
+        }
       >
-        <span className="leading-none tracking-normal first-letter:uppercase lowercase inline-block">
-          {children}
-        </span>
+        {/* Main pill background:
+            - Default: extends to right: -extendPx so it fills 100% of the button width as ONE unified pill (0 dead space).
+            - Hover: retracts cleanly to right: 0px to separate from the round arrow circle on the right. */}
+        <span
+          aria-hidden="true"
+          style={{
+            right: isHovered ? '0px' : `-${sizeConfig.extendPx}px`,
+            transition:
+              'right 320ms cubic-bezier(0.22, 1, 0.36, 1), background-color 200ms ease',
+          }}
+          className={
+            'absolute inset-y-0 left-0 z-0 rounded-full pointer-events-none group-focus-visible:ring-2 group-focus-visible:ring-[var(--accent-main)] group-focus-visible:ring-offset-2 ' +
+            variantStyles.bg
+          }
+        />
 
-        {/* Resting arrow: nestled INSIDE the button pill, angled at -45° in default state */}
-        {hasArrow && (
-          <span
-            style={{
-              width: isHovered ? 0 : 'auto',
-              marginLeft: isHovered ? 0 : '0.625rem',
-              opacity: isHovered ? 0 : 1,
-              transform: isHovered ? 'scale(0.4) translateX(-8px)' : 'scale(1) translateX(0)',
-              transition: 'width 280ms cubic-bezier(0.16, 1, 0.3, 1), margin-left 280ms ease, opacity 200ms ease, transform 280ms ease',
-              overflow: 'hidden',
-            }}
-            className="inline-flex items-center justify-center text-current shrink-0"
-          >
-            <ArrowRight className={sizeStyles.icon + ' -rotate-45 stroke-[2.5]'} />
-          </span>
-        )}
-      </span>
-
-      {/* 2. On Hover: The arrow detaches completely from the pill container, leaves distinct gap, and forms a 100% round circular badge with straight arrow */}
-      {hasArrow && (
+        {/* Button label text: centered beside the arrow at rest, glides smoothly into its own pill center on hover */}
         <span
           style={{
-            marginLeft: isHovered ? '0.625rem' : '0rem',
-            width: isHovered ? undefined : '0px',
-            opacity: isHovered ? 1 : 0,
-            transform: isHovered ? 'scale(1) translateX(0px)' : 'scale(0) translateX(-16px)',
-            pointerEvents: isHovered ? 'auto' : 'none',
-            transition: 'all 320ms cubic-bezier(0.16, 1, 0.3, 1)',
+            transform: isHovered
+              ? 'translate3d(0px, 0, 0)'
+              : `translate3d(${sizeConfig.textRestOffsetPx}px, 0, 0)`,
+            transition: 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
           }}
-          className={sizeStyles.circle + ' rounded-full aspect-square flex items-center justify-center shrink-0 ' + variantStyles.arrowCircle}
+          className={
+            'relative z-20 leading-none tracking-normal first-letter:uppercase lowercase inline-block will-change-transform ' +
+            variantStyles.text
+          }
         >
-          <ArrowRight className={sizeStyles.icon + ' stroke-[2.5] rotate-0 transition-transform duration-300'} />
+          {children}
         </span>
-      )}
+      </span>
+
+      {/* 2. Arrow Circle Slot (exact H×H circle anchored at the button's right edge — same total width in default and hover) */}
+      <span
+        aria-hidden="true"
+        style={{ marginLeft: `${sizeConfig.gapPx}px` }}
+        className={
+          'relative z-10 inline-flex items-center justify-center shrink-0 rounded-full aspect-square ' +
+          sizeConfig.circleSize +
+          ' ' +
+          variantStyles.text
+        }
+      >
+        {/* Circle's own round background:
+            - Default: opacity 0 (seamless inside the single unified pill, zero double-edge anti-aliasing).
+            - Hover: immediately solid 100% round circle matching the exact button height as the pill splits away. */}
+        <span
+          style={{
+            opacity: isHovered ? 1 : 0,
+            transition: isHovered
+              ? 'opacity 40ms ease-out, background-color 200ms ease'
+              : 'opacity 60ms ease-in 240ms, background-color 200ms ease',
+          }}
+          className={
+            'absolute inset-0 rounded-full pointer-events-none ' +
+            variantStyles.bg
+          }
+        />
+
+        {/* Arrow icon: sits tightly beside text at rest (↗), glides to circle center and straightens (→) on hover */}
+        <ArrowRight
+          style={{
+            transform: isHovered
+              ? 'translate3d(0px, 0, 0) rotate(0deg)'
+              : `translate3d(-${sizeConfig.arrowRestOffsetPx}px, 0, 0) rotate(-45deg)`,
+            transition: 'transform 320ms cubic-bezier(0.22, 1, 0.36, 1)',
+          }}
+          className={'relative z-10 stroke-[2.5] will-change-transform ' + sizeConfig.icon}
+        />
+      </span>
     </button>
   );
 };

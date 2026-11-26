@@ -71,9 +71,9 @@ export const ScrollRevealText: React.FC<ScrollRevealTextProps> = ({
             key={`${word}-${index}`}
             className={`inline-block mr-[0.28em] transition-colors duration-150 ${wordClassName}`}
             style={{
-              opacity: 0.22 + wordProgress * 0.78,
+              opacity: 0.32 + wordProgress * 0.68,
               color:
-                wordProgress > 0.5
+                wordProgress > 0.4
                   ? 'var(--text-primary)'
                   : 'var(--text-tertiary)',
             }}

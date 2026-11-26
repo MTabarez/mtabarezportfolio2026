@@ -5,114 +5,102 @@ interface TrustedBySectionProps {
   mode: SiteMode;
 }
 
+interface BrandItem {
+  id: string;
+  name: string;
+  image?: {
+    src: string;
+    altEs: string;
+    altEn: string;
+    width: number;
+    height: number;
+    className: string;
+  };
+  svg?: React.ReactNode;
+}
+
 export const TrustedBySection: React.FC<TrustedBySectionProps> = ({ mode }) => {
   const isLatam = mode === 'latam';
 
-  // Row 1 Brands with SVG vector logos
-  const row1 = [
+  // Row 1 Brands (real monochrome dark-gray client logos + vector platform/brand marks)
+  const row1: BrandItem[] = [
     {
       id: 'uva',
       name: 'University of Virginia',
-      svg: (
-        <svg viewBox="0 0 120 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Collegiate UVA Logo with crossed sabres motif */}
-          <path d="M4 4h8l7 18 7-18h8l-11 24h-8L4 4z" />
-          <path d="M40 4h7v16c0 5 3 8 8 8s8-3 8-8V4h7v16c0 8-5 12-15 12s-15-4-15-12V4z" />
-          <path d="M78 4h8l10 24h-7l-2-5h-10l-2 5h-7L78 4zm7 14h6l-3-8-3 8z" />
-          <circle cx="112" cy="16" r="3" />
-        </svg>
-      ),
+      image: {
+        src: '/assets/logos/university-of-virginia-mono.png',
+        altEs: 'Logotipo de University of Virginia — cliente de diseño UX/UI y e-commerce de Marianne Tabarez',
+        altEn: 'University of Virginia logo — UX/UI and e-commerce design client of Marianne Tabarez',
+        width: 293,
+        height: 180,
+        className: 'h-10 sm:h-12 w-auto max-w-[135px] object-contain',
+      },
     },
     {
       id: 'watkins',
       name: 'Watkins 1868',
-      svg: (
-        <svg viewBox="0 0 140 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Heritage Watkins 1868 Serif Typography */}
-          <text x="0" y="22" fontFamily="serif" fontSize="20" fontWeight="900" letterSpacing="1.5">
-            WATKINS
-          </text>
-          <text x="105" y="16" fontFamily="sans-serif" fontSize="7" fontWeight="800" letterSpacing="1">
-            EST.
-          </text>
-          <text x="105" y="24" fontFamily="sans-serif" fontSize="7" fontWeight="800" letterSpacing="0.5">
-            1868
-          </text>
-        </svg>
-      ),
+      image: {
+        src: '/assets/logos/watkins-mono.png',
+        altEs: 'Logotipo de Watkins 1868 — cliente de diseño UX/UI y tienda online de Marianne Tabarez',
+        altEn: 'Watkins 1868 logo — UX/UI and e-commerce design client of Marianne Tabarez',
+        width: 384,
+        height: 160,
+        className: 'h-10 sm:h-12 w-auto max-w-[145px] object-contain',
+      },
     },
     {
       id: 'sunshine',
       name: 'Sunshine Supply',
-      svg: (
-        <svg viewBox="0 0 140 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Architectural Sunburst badge + Wordmark */}
-          <g transform="translate(2, 4)">
-            <circle cx="12" cy="12" r="6" />
-            <path d="M12 1v3M12 20v3M1 12h3M20 12h3M4.2 4.2l2.1 2.1M17.7 17.7l2.1 2.1M4.2 19.8l2.1-2.1M17.7 6.3l2.1-2.1" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
-          </g>
-          <text x="32" y="17" fontFamily="sans-serif" fontSize="12" fontWeight="800" letterSpacing="1.2">
-            SUNSHINE
-          </text>
-          <text x="32" y="25" fontFamily="sans-serif" fontSize="7" fontWeight="700" letterSpacing="1.8" opacity="0.75">
-            SUPPLY CO.
-          </text>
-        </svg>
-      ),
+      image: {
+        src: '/assets/logos/sunshine-supply-mono.png',
+        altEs: 'Logotipo de Sunshine Supply Company Incorporated — cliente de arquitectura B2B SuiteCommerce de Marianne Tabarez',
+        altEn: 'Sunshine Supply Company Incorporated logo — B2B SuiteCommerce UX/UI client of Marianne Tabarez',
+        width: 540,
+        height: 140,
+        className: 'h-8 sm:h-10 w-auto max-w-[175px] object-contain',
+      },
     },
     {
       id: 'april-cornell',
       name: 'April Cornell',
-      svg: (
-        <svg viewBox="0 0 135 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Artisan Signature Script / Serif */}
-          <text x="4" y="22" fontFamily="Georgia, serif" fontStyle="italic" fontSize="18" fontWeight="700" letterSpacing="0.8">
-            April Cornell
-          </text>
-        </svg>
-      ),
+      image: {
+        src: '/assets/logos/april-cornell-mono.png',
+        altEs: 'Logotipo de April Cornell — cliente de rediseño e-commerce y sistema de diseño de Marianne Tabarez',
+        altEn: 'April Cornell logo — e-commerce redesign and design system client of Marianne Tabarez',
+        width: 472,
+        height: 160,
+        className: 'h-9 sm:h-11 w-auto max-w-[155px] object-contain',
+      },
     },
     {
-      id: 'thermo',
-      name: 'Thermo Scientific',
-      svg: (
-        <svg viewBox="0 0 145 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Molecular hexagon emblem + clean sans */}
-          <g transform="translate(2, 5)">
-            <polygon points="11,1 21,7 21,17 11,23 1,17 1,7" fill="none" stroke="currentColor" strokeWidth="2" />
-            <circle cx="11" cy="12" r="3" />
-          </g>
-          <text x="30" y="16" fontFamily="sans-serif" fontSize="11" fontWeight="800" letterSpacing="0.8">
-            thermo
-          </text>
-          <text x="30" y="25" fontFamily="sans-serif" fontSize="8" fontWeight="600" letterSpacing="1.2" opacity="0.8">
-            scientific
-          </text>
-        </svg>
-      ),
+      id: 'thermal-scientific',
+      name: 'Thermal Scientific',
+      image: {
+        src: '/assets/logos/thermal-scientific-mono.png',
+        altEs: 'Logotipo de Thermal Scientific — cliente de diseño UX/UI y e-commerce de Marianne Tabarez',
+        altEn: 'Thermal Scientific logo — UX/UI and e-commerce design client of Marianne Tabarez',
+        width: 293,
+        height: 140,
+        className: 'h-9 sm:h-11 w-auto max-w-[140px] object-contain',
+      },
     },
     {
       id: 'trane',
       name: 'Trane Supply',
-      svg: (
-        <svg viewBox="0 0 120 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Robust Industrial Bold Monogram */}
-          <text x="2" y="22" fontFamily="sans-serif" fontSize="19" fontWeight="900" letterSpacing="2">
-            TRANE
-          </text>
-          <rect x="88" y="9" width="28" height="13" rx="3" fill="none" stroke="currentColor" strokeWidth="1.5" />
-          <text x="92" y="19" fontFamily="sans-serif" fontSize="7" fontWeight="800" letterSpacing="0.8">
-            SUPPLY
-          </text>
-        </svg>
-      ),
+      image: {
+        src: '/assets/logos/trane-supply-mono.png',
+        altEs: 'Logotipo de Trane Supply — cliente de diseño UX/UI y e-commerce B2B de Marianne Tabarez',
+        altEn: 'Trane Supply logo — B2B UX/UI and e-commerce design client of Marianne Tabarez',
+        width: 600,
+        height: 130,
+        className: 'h-7 sm:h-9 w-auto max-w-[175px] object-contain',
+      },
     },
     {
       id: 'hydro-blind',
       name: 'Hydro Blind Solutions',
       svg: (
         <svg viewBox="0 0 140 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* High-Pressure Flange Ring + Title */}
           <g transform="translate(2, 4)">
             <circle cx="12" cy="12" r="10" fill="none" stroke="currentColor" strokeWidth="2.5" />
             <circle cx="12" cy="12" r="4" />
@@ -128,40 +116,25 @@ export const TrustedBySection: React.FC<TrustedBySectionProps> = ({ mode }) => {
     },
   ];
 
-  // Row 2 Brands with SVG vector logos
-  const row2 = [
+  // Row 2 Brands
+  const row2: BrandItem[] = [
     {
       id: 'numo',
-      name: 'NUMO Manufacturing',
-      svg: (
-        <svg viewBox="0 0 115 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Modern Geometric NUMO Stencil */}
-          <text x="2" y="23" fontFamily="sans-serif" fontSize="21" fontWeight="900" letterSpacing="1.5">
-            numo
-          </text>
-          <circle cx="78" cy="12" r="3" />
-        </svg>
-      ),
-    },
-    {
-      id: 'electromechanica',
-      name: 'Electromechanica',
-      svg: (
-        <svg viewBox="0 0 155 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Chevron Flash Bolt + Industrial Clean Wordmark */}
-          <path d="M12 2L4 15h9l-3 14 11-16h-9l5-11z" />
-          <text x="32" y="21" fontFamily="sans-serif" fontSize="11" fontWeight="800" letterSpacing="1">
-            ELECTROMECHANICA
-          </text>
-        </svg>
-      ),
+      name: 'Numo MFG',
+      image: {
+        src: '/assets/logos/numo-mfg-mono.png',
+        altEs: 'Logotipo de Numo MFG — cliente de diseño web y experiencia digital de Marianne Tabarez',
+        altEn: 'Numo MFG logo — web design and digital experience client of Marianne Tabarez',
+        width: 288,
+        height: 140,
+        className: 'h-7 sm:h-9 w-auto max-w-[125px] object-contain',
+      },
     },
     {
       id: 'tavano',
       name: 'Tavano Team Global',
       svg: (
         <svg viewBox="0 0 135 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Tech Double-T Badge */}
           <g transform="translate(2, 4)">
             <rect width="24" height="24" rx="6" fill="currentColor" fillOpacity="0.12" />
             <path d="M6 8h12M12 8v11" stroke="currentColor" strokeWidth="2.5" strokeLinecap="round" />
@@ -180,7 +153,6 @@ export const TrustedBySection: React.FC<TrustedBySectionProps> = ({ mode }) => {
       name: 'Oracle NetSuite',
       svg: (
         <svg viewBox="0 0 145 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Connected Enterprise Cloud Blocks */}
           <g transform="translate(2, 6)">
             <rect x="0" y="0" width="8" height="8" rx="1.5" />
             <rect x="12" y="0" width="8" height="8" rx="1.5" />
@@ -200,7 +172,6 @@ export const TrustedBySection: React.FC<TrustedBySectionProps> = ({ mode }) => {
       name: 'BigCommerce',
       svg: (
         <svg viewBox="0 0 140 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Faceted Dynamic 'B' Symbol + Typography */}
           <g transform="translate(2, 4)">
             <path d="M2 3h10a6 6 0 0 1 5 9 6.5 6.5 0 0 1-5 10H2V3z" fill="none" stroke="currentColor" strokeWidth="2.5" />
             <path d="M7 11h4M7 16h5" stroke="currentColor" strokeWidth="2" strokeLinecap="round" />
@@ -216,7 +187,6 @@ export const TrustedBySection: React.FC<TrustedBySectionProps> = ({ mode }) => {
       name: 'Virginia Athletics',
       svg: (
         <svg viewBox="0 0 130 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Collegiate Sabre V Badge */}
           <path d="M6 4h7l6 14 6-14h7L20 28h-3L6 4z" />
           <path d="M2 24l30-4M2 20l30 4" stroke="currentColor" strokeWidth="1.5" strokeLinecap="round" />
           <text x="40" y="21" fontFamily="sans-serif" fontSize="10.5" fontWeight="900" letterSpacing="1.2">
@@ -230,7 +200,6 @@ export const TrustedBySection: React.FC<TrustedBySectionProps> = ({ mode }) => {
       name: 'Winona Heritage',
       svg: (
         <svg viewBox="0 0 135 32" className="h-7 sm:h-8 w-auto fill-current" aria-hidden="true">
-          {/* Heritage Pantry Emblem */}
           <circle cx="12" cy="16" r="10" fill="none" stroke="currentColor" strokeWidth="2" />
           <text x="8" y="19" fontFamily="serif" fontSize="9" fontWeight="900">
             W
@@ -246,6 +215,32 @@ export const TrustedBySection: React.FC<TrustedBySectionProps> = ({ mode }) => {
     },
   ];
 
+  const renderBrandCard = (brand: BrandItem, key: string, isDuplicate: boolean) => (
+    <div
+      key={key}
+      title={brand.name}
+      aria-hidden={isDuplicate ? 'true' : undefined}
+      aria-label={!isDuplicate && !brand.image ? brand.name : undefined}
+      role={!isDuplicate && !brand.image ? 'img' : undefined}
+      className="h-16 sm:h-20 px-7 sm:px-9 rounded-2xl border border-[var(--card-border)] bg-[var(--card-surface)] flex items-center justify-center shrink-0 shadow-xs text-[#2E2D2A] dark:text-[#E5E3DD] opacity-85 hover:opacity-100 hover:border-black/25 dark:hover:border-white/25 transition-all"
+    >
+      {brand.image ? (
+        <img
+          src={brand.image.src}
+          alt={isDuplicate ? '' : isLatam ? brand.image.altEs : brand.image.altEn}
+          width={brand.image.width}
+          height={brand.image.height}
+          loading="eager"
+          decoding="async"
+          draggable={false}
+          className={`${brand.image.className} dark:invert dark:brightness-110 transition-all select-none`}
+        />
+      ) : (
+        brand.svg
+      )}
+    </div>
+  );
+
   return (
     <section
       id="clients"
@@ -259,33 +254,47 @@ export const TrustedBySection: React.FC<TrustedBySectionProps> = ({ mode }) => {
         </h2>
       </div>
 
-      {/* Row 1: Sliding Left (Super Fast: 5s mobile, 9s desktop) */}
+      {/* Row 1: Seamless Endless Left Marquee (~80px/s matching previous pace) */}
       <div className="w-full overflow-hidden py-2.5">
-        <div className="flex whitespace-nowrap gap-5 sm:gap-6 animate-[marquee_5s_linear_infinite] md:animate-[marquee_9s_linear_infinite] will-change-transform">
-          {[...row1, ...row1, ...row1].map((brand, idx) => (
+        <div className="flex w-max animate-[marquee_42s_linear_infinite] motion-reduce:animate-none will-change-transform">
+          {[0, 1].map((halfIdx) => (
             <div
-              key={`r1-${idx}`}
-              title={brand.name}
-              aria-label={brand.name}
-              className="h-16 sm:h-20 px-7 sm:px-9 rounded-2xl border border-[var(--card-border)] bg-[var(--card-surface)] flex items-center justify-center shrink-0 shadow-xs text-[var(--text-primary)] opacity-85 hover:opacity-100 hover:border-black/25 dark:hover:border-white/25 transition-all"
+              key={`r1-half-${halfIdx}`}
+              aria-hidden={halfIdx === 1 ? 'true' : undefined}
+              className="flex shrink-0 items-center gap-5 sm:gap-6 pr-5 sm:pr-6"
             >
-              {brand.svg}
+              {[0, 1].map((repIdx) =>
+                row1.map((brand) =>
+                  renderBrandCard(
+                    brand,
+                    `r1-${halfIdx}-${repIdx}-${brand.id}`,
+                    halfIdx > 0 || repIdx > 0
+                  )
+                )
+              )}
             </div>
           ))}
         </div>
       </div>
 
-      {/* Row 2: Sliding Right (Super Fast: 5.5s mobile, 10s desktop) */}
+      {/* Row 2: Seamless Endless Right Marquee (~72px/s matching previous pace) */}
       <div className="w-full overflow-hidden py-2.5 mt-3 sm:mt-4">
-        <div className="flex whitespace-nowrap gap-5 sm:gap-6 animate-[marquee-reverse_5.5s_linear_infinite] md:animate-[marquee-reverse_10s_linear_infinite] will-change-transform">
-          {[...row2, ...row2, ...row2].map((brand, idx) => (
+        <div className="flex w-max animate-[marquee-reverse_38s_linear_infinite] motion-reduce:animate-none will-change-transform">
+          {[0, 1].map((halfIdx) => (
             <div
-              key={`r2-${idx}`}
-              title={brand.name}
-              aria-label={brand.name}
-              className="h-16 sm:h-20 px-7 sm:px-9 rounded-2xl border border-[var(--card-border)] bg-[var(--card-surface)] flex items-center justify-center shrink-0 shadow-xs text-[var(--text-primary)] opacity-85 hover:opacity-100 hover:border-black/25 dark:hover:border-white/25 transition-all"
+              key={`r2-half-${halfIdx}`}
+              aria-hidden={halfIdx === 1 ? 'true' : undefined}
+              className="flex shrink-0 items-center gap-5 sm:gap-6 pr-5 sm:pr-6"
             >
-              {brand.svg}
+              {[0, 1].map((repIdx) =>
+                row2.map((brand) =>
+                  renderBrandCard(
+                    brand,
+                    `r2-${halfIdx}-${repIdx}-${brand.id}`,
+                    halfIdx > 0 || repIdx > 0
+                  )
+                )
+              )}
             </div>
           ))}
         </div>
