@@ -61,11 +61,7 @@ export const Projects: React.FC<ProjectsProps> = ({ mode }) => {
 
               {/* Bottom Content */}
               <div className="relative z-10 text-white max-w-3xl">
-                <h3
-                  className={`text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.05] transition-colors ${
-                    isLatam ? 'group-hover:text-[#F6D332]' : 'group-hover:text-white/75'
-                  }`}
-                >
+                <h3 className="text-3xl sm:text-5xl md:text-6xl font-black tracking-tight leading-[1.05] transition-colors group-hover:text-white/80">
                   {isLatam && PROJECTS[0].titleEs ? PROJECTS[0].titleEs : PROJECTS[0].title}
                 </h3>
 
@@ -160,11 +156,7 @@ export const Projects: React.FC<ProjectsProps> = ({ mode }) => {
                   {/* Header: Project Image beside Title & Subtitle */}
                   <div className="flex items-start justify-between gap-4 mb-4">
                     <div className="flex-1">
-                      <h3
-                        className={`text-2xl sm:text-3xl font-extrabold tracking-tight text-white transition-colors ${
-                          isLatam ? 'group-hover:text-[#F6D332]' : 'group-hover:text-white/75'
-                        }`}
-                      >
+                      <h3 className="text-2xl sm:text-3xl font-extrabold tracking-tight text-white transition-colors group-hover:text-white/80">
                         {isLatam && PROJECTS[2].titleEs ? PROJECTS[2].titleEs : PROJECTS[2].title}
                       </h3>
                       <p className="mt-1 text-xs sm:text-sm font-semibold text-white/80">

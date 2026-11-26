@@ -36,7 +36,13 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
     streamTimeoutRef.current = window.setTimeout(() => {
       setIsHappy(false);
       setSpeechPhrase(null);
-    }, 3200);
+    }, 2200);
+  };
+
+  const handleStreamEnd = () => {
+    if (streamTimeoutRef.current) clearTimeout(streamTimeoutRef.current);
+    setIsHappy(false);
+    setSpeechPhrase(null);
   };
 
   useEffect(() => {
@@ -65,6 +71,8 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
 
   const isLatam = mode === 'latam';
   const showHappyAvatar = isHappy || Boolean(speechPhrase);
+  const currentYear = new Date().getFullYear();
+  const marqueeItems = [0, 1, 2, 3];
 
   return (
     <footer
@@ -76,33 +84,37 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
       }}
       className="pt-20 sm:pt-28 pb-16 sm:pb-20 rounded-t-[40px] sm:rounded-t-[56px] transition-colors duration-300 relative overflow-hidden"
     >
-      {/* 1. GIGANTIC CIRCULATING MARQUEE: Calmer, controlled speed (34s) */}
+      {/* 1. GIGANTIC CIRCULATING MARQUEE: Slow, serene editorial drift with dynamic current year */}
       <div className="w-full overflow-hidden py-4 border-b border-white/10 select-none opacity-85 hover:opacity-100 transition-opacity">
-        <div className="flex w-max whitespace-nowrap animate-[marquee_34s_linear_infinite] motion-reduce:animate-none will-change-transform">
-          {[...Array(6)].map((_, i) => (
-            <span
-              key={'mq-' + i}
-              className="text-6xl sm:text-8xl md:text-9xl font-black tracking-tighter text-white/20 uppercase mx-8 select-none transition-colors hover:text-white/35"
-            >
-              MARIANNE TABAREZ ARISTEGUI &nbsp;✦&nbsp; CHILE / REMOTE &nbsp;✦&nbsp; UX/UI ARCHITECTURE &nbsp;✦&nbsp;
-            </span>
-          ))}
-          {[...Array(6)].map((_, i) => (
-            <span
-              key={'mq-dup-' + i}
-              className="text-6xl sm:text-8xl md:text-9xl font-black tracking-tighter text-white/20 uppercase mx-8 select-none transition-colors hover:text-white/35"
-            >
-              MARIANNE TABAREZ ARISTEGUI &nbsp;✦&nbsp; CHILE / REMOTE &nbsp;✦&nbsp; UX/UI ARCHITECTURE &nbsp;✦&nbsp;
-            </span>
-          ))}
+        <div className="flex w-max whitespace-nowrap animate-[marquee_95s_linear_infinite] motion-reduce:animate-none will-change-transform">
+          <div className="flex items-center shrink-0">
+            {marqueeItems.map((i) => (
+              <span
+                key={'mq-a-' + i}
+                className="text-6xl sm:text-8xl md:text-9xl font-black tracking-tighter text-white/20 uppercase px-8 select-none transition-colors hover:text-white/35"
+              >
+                MARIANNE TABAREZ &nbsp;✦&nbsp; {currentYear} &nbsp;✦&nbsp;
+              </span>
+            ))}
+          </div>
+          <div className="flex items-center shrink-0" aria-hidden="true">
+            {marqueeItems.map((i) => (
+              <span
+                key={'mq-b-' + i}
+                className="text-6xl sm:text-8xl md:text-9xl font-black tracking-tighter text-white/20 uppercase px-8 select-none transition-colors hover:text-white/35"
+              >
+                MARIANNE TABAREZ &nbsp;✦&nbsp; {currentYear} &nbsp;✦&nbsp;
+              </span>
+            ))}
+          </div>
         </div>
       </div>
 
       <div className="max-w-[1440px] mx-auto px-4 sm:px-8 mt-12 sm:mt-16">
         {/* Playful Top Callout with Interactive Happy Avatar */}
         <div className="pb-12 sm:pb-16 border-b border-white/15">
-          <div className="flex items-center justify-between mb-3">
-            <span className={`text-xs font-semibold ${isLatam ? 'text-[#F6D332]' : 'text-white/75'}`}>
+          <div className="flex flex-wrap items-baseline justify-between gap-2 mb-4">
+            <span className="text-lg sm:text-xl md:text-2xl font-bold tracking-tight text-white/90">
               {t.footer.kicker}
             </span>
             <span className="text-[11px] font-semibold text-white/70 tracking-wider">
@@ -111,20 +123,24 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
           </div>
 
           <div className="relative flex flex-col md:flex-row md:items-end justify-between gap-6">
-            {/* Title: Fluid typographical reaction with zero layout shift */}
-            <div className="flex items-end min-h-[56px] sm:min-h-[72px] md:min-h-[88px]">
-              <h2
-                style={{
-                  transform: isHappy ? 'scale(1.02)' : 'scale(1)',
-                  transition: 'transform 300ms cubic-bezier(0.16, 1, 0.3, 1), color 300ms ease',
-                }}
-                className={
-                  'text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-none transition-all select-none ' +
-                  (isHappy ? (isLatam ? 'text-[#F6D332]' : 'text-[#D4D2CC]') : 'text-white')
-                }
-              >
-                {t.footer.letsTalk}
-              </h2>
+            {/* Title: Fluid typographical reaction with playful stretched stream on Space / click */}
+            <div
+              onClick={triggerHappy}
+              className="relative w-full md:flex-1 min-w-0 overflow-hidden flex items-end min-h-[56px] sm:min-h-[72px] md:min-h-[88px] cursor-pointer"
+            >
+              {isHappy ? (
+                <h2
+                  key={interactionCount}
+                  onAnimationEnd={handleStreamEnd}
+                  className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-none text-white whitespace-nowrap select-none animate-[streamTextOnce_2.1s_linear_forwards] motion-reduce:animate-none will-change-transform"
+                >
+                  {isLatam ? 'Hableeeeeeeeeeeeeeemos!!' : 'Let’s taaaaaaaaaaaaaalk!!'}
+                </h2>
+              ) : (
+                <h2 className="text-5xl sm:text-6xl md:text-7xl lg:text-8xl font-black tracking-tight leading-none text-white transition-opacity duration-200 select-none">
+                  {t.footer.letsTalk}
+                </h2>
+              )}
             </div>
 
             {/* Interactive Character: 100% aligned to the base, rock solid with no layout jumps */}
@@ -153,44 +169,33 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
                 type="button"
                 onClick={triggerHappy}
                 aria-label="Haz clic para saludar a Marianne"
-                className={`relative cursor-pointer focus:outline-none focus-visible:ring-2 ${
-                  isLatam ? 'focus-visible:ring-[#F6D332]' : 'focus-visible:ring-white'
-                } rounded-2xl p-0 select-none block transition-transform duration-300 active:scale-95`}
+                className="relative cursor-pointer focus:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-2xl p-0 select-none block"
               >
-                {/* Fixed size box: both images are ALWAYS absolute inset-0 so image NEVER shifts position */}
-                <div
-                  style={{
-                    transform: isHappy ? 'scale(1.06)' : 'scale(1)',
-                    transition: 'transform 300ms cubic-bezier(0.34, 1.56, 0.64, 1)',
-                  }}
-                  className="relative w-28 h-28 sm:w-32 sm:h-32 will-change-transform"
-                >
-                  {/* Normal State */}
+                {/* Fixed-position box: both aligned images stay anchored with zero movement */}
+                <div className="relative w-28 h-28 sm:w-32 sm:h-32">
+                  {/* Normal State: always solid underneath so silhouette never flickers or shifts */}
                   <img
-                    src="/assets/aistudio/marianne_normal_transparent.png"
+                    src="/assets/aistudio/marianne_normal_transparent.png?v=2"
                     alt="Marianne Tabarez Avatar Normal"
-                    className={'absolute inset-0 w-full h-full object-contain transition-opacity duration-200 ' + (showHappyAvatar ? 'opacity-0 pointer-events-none' : 'opacity-100')}
+                    className="absolute inset-0 w-full h-full object-contain pointer-events-none"
                     draggable={false}
                   />
 
-                  {/* Happy State */}
+                  {/* Happy State: pixel-aligned expression morph blooming smoothly from center of face */}
                   <img
-                    src="/assets/aistudio/marianne_happy_transparent.png"
+                    src="/assets/aistudio/marianne_happy_transparent.png?v=2"
                     alt="Marianne Tabarez Avatar Feliz"
-                    className={'absolute inset-0 w-full h-full object-contain transition-opacity duration-200 ' + (showHappyAvatar ? 'opacity-100' : 'opacity-0 pointer-events-none')}
+                    style={{
+                      opacity: showHappyAvatar ? 1 : 0,
+                      clipPath: showHappyAvatar
+                        ? 'circle(75% at 50% 52%)'
+                        : 'circle(0% at 50% 52%)',
+                      transition:
+                        'opacity 280ms cubic-bezier(0.22, 1, 0.36, 1), clip-path 380ms cubic-bezier(0.22, 1, 0.36, 1)',
+                    }}
+                    className="absolute inset-0 w-full h-full object-contain pointer-events-none will-change-[opacity,clip-path]"
                     draggable={false}
                   />
-
-                  {/* Joyful Sparkle badge when happy */}
-                  {showHappyAvatar && (
-                    <span
-                      className={`absolute -top-1 -right-1 text-lg font-black animate-spin ${
-                        isLatam ? 'text-[#F6D332]' : 'text-white'
-                      }`}
-                    >
-                      ✦
-                    </span>
-                  )}
                 </div>
               </button>
             </div>
@@ -215,18 +220,14 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
             </span>
             <a
               href="mailto:say-hi@mtabarez.com"
-              className={`text-lg sm:text-xl font-bold text-white transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 rounded-md ${
-                isLatam ? 'hover:text-[#F6D332] focus-visible:ring-[#F6D332]' : 'hover:text-white/75 focus-visible:ring-white'
-              }`}
+              className="text-lg sm:text-xl font-bold text-white hover:text-white/75 focus-visible:ring-white transition-colors flex items-center gap-1.5 focus-visible:outline-none focus-visible:ring-2 rounded-md"
             >
               <span>say-hi@mtabarez.com</span>
-              <ArrowUpRight className={`w-4 h-4 ${isLatam ? 'text-[#F6D332]' : 'text-white'}`} />
+              <ArrowUpRight className="w-4 h-4 text-white" />
             </a>
             <a
               href="tel:+56981878086"
-              className={`text-sm font-semibold text-white/80 hover:text-white transition-colors flex items-center gap-1.5 mt-2 focus-visible:outline-none focus-visible:ring-2 ${
-                isLatam ? 'focus-visible:ring-[#F6D332]' : 'focus-visible:ring-white'
-              } rounded-md`}
+              className="text-sm font-semibold text-white/80 hover:text-white transition-colors flex items-center gap-1.5 mt-2 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md"
             >
               <Phone className="w-3.5 h-3.5 opacity-70" />
               <span>+56981878086</span>
@@ -244,9 +245,7 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
                   href="https://linkedin.com/in/mtabareza"
                   target="_blank"
                   rel="noreferrer"
-                  className={`text-white/90 flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 rounded-md ${
-                    isLatam ? 'hover:text-[#F6D332] focus-visible:ring-[#F6D332]' : 'hover:text-white/70 focus-visible:ring-white'
-                  }`}
+                  className="text-white/90 hover:text-white/70 focus-visible:ring-white flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 rounded-md"
                 >
                   <Linkedin className="w-4 h-4 shrink-0" />
                   <span>LinkedIn / mtabareza</span>
@@ -258,9 +257,7 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
                   href="https://dribbble.com/mtabarez"
                   target="_blank"
                   rel="noreferrer"
-                  className={`text-white/90 flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 rounded-md ${
-                    isLatam ? 'hover:text-[#F6D332] focus-visible:ring-[#F6D332]' : 'hover:text-white/70 focus-visible:ring-white'
-                  }`}
+                  className="text-white/90 hover:text-white/70 focus-visible:ring-white flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 rounded-md"
                 >
                   <span
                     className={`w-4 h-4 rounded-full font-black text-[10px] flex items-center justify-center shrink-0 ${
@@ -278,9 +275,7 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
                   href="https://behance.net/tabarez"
                   target="_blank"
                   rel="noreferrer"
-                  className={`text-white/90 flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 rounded-md ${
-                    isLatam ? 'hover:text-[#F6D332] focus-visible:ring-[#F6D332]' : 'hover:text-white/70 focus-visible:ring-white'
-                  }`}
+                  className="text-white/90 hover:text-white/70 focus-visible:ring-white flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 rounded-md"
                 >
                   <span
                     className={`w-4 h-4 rounded-full font-black text-[10px] flex items-center justify-center shrink-0 ${
@@ -290,6 +285,20 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
                     Bē
                   </span>
                   <span>Behance / tabarez</span>
+                  <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
+                </a>
+              </div>
+              <div>
+                <a
+                  href="https://medium.com/@mtabarez"
+                  target="_blank"
+                  rel="noreferrer"
+                  className="text-white/90 hover:text-white/70 focus-visible:ring-white flex items-center gap-2 transition-colors focus-visible:outline-none focus-visible:ring-2 rounded-md"
+                >
+                  <span className="w-4 h-4 rounded-full font-black text-[10px] flex items-center justify-center shrink-0 bg-white/15 text-white">
+                    M
+                  </span>
+                  <span>Medium / @mtabarez</span>
                   <ArrowUpRight className="w-3.5 h-3.5 opacity-70" />
                 </a>
               </div>
@@ -317,11 +326,7 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
             <div className="space-y-2">
               <button
                 onClick={onOpenCV}
-                className={`text-sm font-bold underline underline-offset-4 flex items-center gap-1.5 cursor-pointer focus-visible:outline-none focus-visible:ring-2 rounded-md ${
-                  isLatam
-                    ? 'text-[#F6D332] hover:text-[#fae270] focus-visible:ring-[#F6D332]'
-                    : 'text-white hover:text-white/75 focus-visible:ring-white'
-                }`}
+                className="text-sm font-bold underline underline-offset-4 flex items-center gap-1.5 cursor-pointer text-white hover:text-white/75 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md"
               >
                 <FileText className="w-4 h-4" />
                 <span>{t.footer.viewCV}</span>
@@ -332,12 +337,12 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
 
         {/* Bottom bar: 100% responsive on mobile and desktop */}
         <div className="pt-8 flex flex-col sm:flex-row sm:items-center justify-between gap-4 text-xs text-white/70 w-full text-center sm:text-left">
-          <div className="w-full sm:auto">
+          <div className="w-full sm:w-auto">
             <span>{t.footer.copyright}</span>
           </div>
 
-          <div className="flex flex-col sm:flex-row items-center justify-between sm:justify-end gap-3 sm:gap-6 w-full sm:w-auto">
-            <span className="flex items-center justify-center gap-1.5 w-full sm:w-auto">
+          <div className="flex flex-col sm:flex-row items-center justify-center sm:justify-end gap-3 sm:gap-6 w-full sm:w-auto shrink-0">
+            <span className="inline-flex items-center justify-center gap-1.5 whitespace-nowrap shrink-0">
               <span>{t.footer.crafted}</span>
               <Heart
                 className={`w-3.5 h-3.5 inline-block shrink-0 ${
@@ -345,17 +350,14 @@ export const Footer: React.FC<FooterProps> = ({ mode, onOpenCV }) => {
                 }`}
                 aria-hidden="true"
               />
-              <span>· Marianne Tabarez</span>
             </span>
 
             <button
               onClick={scrollToTop}
-              className={`hover:text-white flex items-center justify-center gap-1 font-bold cursor-pointer transition-colors w-full sm:w-auto focus-visible:outline-none focus-visible:ring-2 ${
-                isLatam ? 'focus-visible:ring-[#F6D332]' : 'focus-visible:ring-white'
-              } rounded-md`}
+              className="hover:text-white inline-flex items-center justify-center gap-1 font-bold cursor-pointer transition-colors whitespace-nowrap shrink-0 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-white rounded-md"
             >
               <span>{t.footer.backToTop}</span>
-              <ArrowUp className={`w-3.5 h-3.5 ${isLatam ? 'text-[#F6D332]' : 'text-white'}`} />
+              <ArrowUp className="w-3.5 h-3.5 shrink-0 text-white" />
             </button>
           </div>
         </div>

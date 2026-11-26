@@ -112,11 +112,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
 
             {/* Front Bottom: Arrow indicator */}
             <div className="pt-4 flex items-center justify-end text-xs font-bold text-white">
-              <span
-                className={`w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-sm group-hover:translate-x-1 group-hover:bg-white/25 transition-all ${
-                  isLatam ? 'text-[#F6D332]' : 'text-white'
-                }`}
-              >
+              <span className="w-8 h-8 rounded-full bg-white/15 flex items-center justify-center text-sm text-white group-hover:translate-x-1 group-hover:bg-white/25 transition-all">
                 →
               </span>
             </div>

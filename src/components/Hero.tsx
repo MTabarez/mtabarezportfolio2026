@@ -74,11 +74,7 @@ export const Hero: React.FC<HeroProps> = ({ mode, onExploreWork, onContactClick 
 
                 <div className="absolute bottom-6 left-6 right-6 text-white flex items-end justify-between">
                   <div>
-                    <span
-                      className={`text-xs font-semibold block mb-1 ${
-                        mode === 'latam' ? 'text-[#9faf23]' : 'text-white/75'
-                      }`}
-                    >
+                    <span className="text-xs font-semibold block mb-1 text-white/80">
                       {t.hero.featuredBadge}
                     </span>
                     <h3 className="text-xl sm:text-2xl font-black tracking-tight">

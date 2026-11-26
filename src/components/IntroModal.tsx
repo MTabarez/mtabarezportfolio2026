@@ -137,7 +137,7 @@ export const IntroModal: React.FC<IntroModalProps> = ({
                 </span>
               </div>
               <h3 className={`text-2xl sm:text-3xl font-extrabold tracking-tight ${
-                hoveredMode === 'latam' ? 'text-[#F6D332]' : 'text-[#121212]'
+                hoveredMode === 'latam' ? 'text-white' : 'text-[#121212]'
               }`}>
                 LATAM
               </h3>

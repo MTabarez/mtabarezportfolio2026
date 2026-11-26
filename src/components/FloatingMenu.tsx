@@ -236,7 +236,7 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({
                   }}
                   className={`w-full py-3 px-4 rounded-xl bg-white/10 text-white flex items-center justify-center gap-2 transition-colors cursor-pointer text-xs font-bold shadow-xs ${
                     activeMode === 'latam'
-                      ? 'hover:bg-[#076818] hover:text-[#F6D332]'
+                      ? 'hover:bg-[#076818] hover:text-white'
                       : 'hover:bg-white hover:text-[#121212]'
                   }`}
                 >

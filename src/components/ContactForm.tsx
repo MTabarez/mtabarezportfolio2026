@@ -11,20 +11,20 @@ export const ContactForm: React.FC<ContactFormProps> = ({ mode }) => {
   const t = getTranslation(mode);
   const isLatam = mode === 'latam';
 
+  const projectTypes = isLatam
+    ? ['Servicios UX', 'Diseño UI', 'E-Commerce / Sitio Web', 'Rediseño de Producto', 'Rol Full-Time']
+    : ['UX Services', 'UI Design', 'E-Commerce / Website', 'Product Redesign', 'Full-Time Role'];
+
   const [formData, setFormData] = useState({
     name: '',
     email: '',
-    projectType: isLatam ? 'UX / UI Platform' : 'UX / UI Platform',
+    projectTypeIndex: 0,
     budget: '$10k - $25k',
     message: '',
   });
 
   const [isSubmitted, setIsSubmitted] = useState(false);
   const [isSending, setIsSending] = useState(false);
-
-  const projectTypes = isLatam
-    ? ['Plataforma UX / UI', 'Sistema de Diseño', 'Tema E-Commerce', 'Rediseño de Producto', 'Rol Full-Time']
-    : ['UX / UI Platform', 'Design System', 'E-Commerce Theme', 'Product Redesign', 'Full-Time Role'];
 
   const budgetTiers = ['< $10k', '$10k - $25k', '$25k+', isLatam ? 'Por Definir' : 'To Be Defined'];
 
@@ -73,7 +73,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ mode }) => {
                 setFormData({
                   name: '',
                   email: '',
-                  projectType: projectTypes[0],
+                  projectTypeIndex: 0,
                   budget: '$10k - $25k',
                   message: '',
                 });
@@ -103,8 +103,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ mode }) => {
                 required
                 value={formData.name}
                 onChange={(e) => setFormData({ ...formData, name: e.target.value })}
-                placeholder={t.form.namePlaceholder}
-                className={`w-full px-5 py-4 rounded-2xl bg-white/5 border border-white/15 text-white placeholder-white/50 text-sm font-semibold focus:outline-none focus:ring-1 transition-colors ${
+                className={`w-full px-5 py-4 rounded-2xl bg-white/5 border border-white/15 text-white text-sm font-semibold focus:outline-none focus:ring-1 transition-colors ${
                   isLatam ? 'focus:border-[#9faf23] focus:ring-[#9faf23]' : 'focus:border-white focus:ring-white'
                 }`}
               />
@@ -119,8 +118,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ mode }) => {
                 required
                 value={formData.email}
                 onChange={(e) => setFormData({ ...formData, email: e.target.value })}
-                placeholder={t.form.emailPlaceholder}
-                className={`w-full px-5 py-4 rounded-2xl bg-white/5 border border-white/15 text-white placeholder-white/50 text-sm font-semibold focus:outline-none focus:ring-1 transition-colors ${
+                className={`w-full px-5 py-4 rounded-2xl bg-white/5 border border-white/15 text-white text-sm font-semibold focus:outline-none focus:ring-1 transition-colors ${
                   isLatam ? 'focus:border-[#9faf23] focus:ring-[#9faf23]' : 'focus:border-white focus:ring-white'
                 }`}
               />
@@ -133,13 +131,13 @@ export const ContactForm: React.FC<ContactFormProps> = ({ mode }) => {
               {t.form.projectTypeLabel}
             </label>
             <div className="flex flex-wrap gap-2.5">
-              {projectTypes.map((type) => {
-                const isSelected = formData.projectType === type;
+              {projectTypes.map((type, idx) => {
+                const isSelected = formData.projectTypeIndex === idx;
                 return (
                   <button
                     key={type}
                     type="button"
-                    onClick={() => setFormData({ ...formData, projectType: type })}
+                    onClick={() => setFormData({ ...formData, projectTypeIndex: idx })}
                     className={`px-4 py-2.5 rounded-full text-xs font-bold tracking-wide transition-all cursor-pointer ${
                       isSelected
                         ? isLatam
@@ -191,8 +189,7 @@ export const ContactForm: React.FC<ContactFormProps> = ({ mode }) => {
               rows={4}
               value={formData.message}
               onChange={(e) => setFormData({ ...formData, message: e.target.value })}
-              placeholder={t.form.messagePlaceholder}
-              className={`w-full p-5 rounded-2xl bg-white/5 border border-white/15 text-white placeholder-white/50 text-sm font-semibold focus:outline-none focus:ring-1 transition-colors resize-none ${
+              className={`w-full p-5 rounded-2xl bg-white/5 border border-white/15 text-white text-sm font-semibold focus:outline-none focus:ring-1 transition-colors resize-none ${
                 isLatam ? 'focus:border-[#9faf23] focus:ring-[#9faf23]' : 'focus:border-white focus:ring-white'
               }`}
             />

@@ -54,7 +54,7 @@
     --accent-secondary: #E85338;
     --accent-secondary-text: #FFFFFF;
     --hero-sticker-bg: #076818;
-    --hero-sticker-text: #F6D332;
+    --hero-sticker-text: #FFFFFF;
     --nav-bg: rgba(242, 242, 242, 0.94);
     --nav-scrolled-bg: rgba(242, 242, 242, 0.82);
     --footer-bg: #1a401d;
@@ -100,7 +100,7 @@
     --accent-secondary-text: #FFFFFF;
     --card-hover-border: #9faf23;
     --hero-sticker-bg: #076818;
-    --hero-sticker-text: #F6D332;
+    --hero-sticker-text: #FFFFFF;
     --nav-scrolled-bg: rgba(20, 36, 22, 0.82);
     --footer-bg: #1a401d;
     --footer-text: #F6F4EE;
@@ -253,17 +253,17 @@
   }
 }
 
-/* Single-run Hablemos stream animation across screen: appears immediately and glides smoothly */
+/* Single-run Hablemos stream animation: exits cleanly at -100% with zero trailing pause */
 @keyframes streamTextOnce {
   0% {
-    transform: translateX(10%);
+    transform: translateX(0%);
     opacity: 1;
   }
-  85% {
+  92% {
     opacity: 1;
   }
   100% {
-    transform: translateX(-130%);
+    transform: translateX(-100%);
     opacity: 0;
   }
 }

@@ -89,7 +89,7 @@ export const Header: React.FC<HeaderProps> = ({
             <span
               className={`w-10 h-10 rounded-full flex items-center justify-center text-xs font-black tracking-wider shadow-xs transition-colors duration-300 ${
                 activeMode === 'latam'
-                  ? 'bg-[#076818] text-[#F6D332]'
+                  ? 'bg-[#076818] text-white'
                   : 'bg-[#121212] text-white dark:bg-[#F6F4EE] dark:text-[#121212]'
               }`}
             >

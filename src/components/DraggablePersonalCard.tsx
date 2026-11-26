@@ -145,7 +145,7 @@ export const DraggablePersonalCard: React.FC<DraggablePersonalCardProps> = ({ mo
         >
           <div
             className={`relative text-[11px] font-black uppercase tracking-wider py-1.5 px-3.5 rounded-2xl shadow-xl flex items-center gap-1.5 animate-bounce transition-colors ${
-              mode === 'latam' ? 'bg-[#076818] text-[#F6D332]' : 'bg-[#121212] text-white'
+              mode === 'latam' ? 'bg-[#076818] text-white' : 'bg-[#121212] text-white'
             }`}
           >
             <Move className="w-3.5 h-3.5" />

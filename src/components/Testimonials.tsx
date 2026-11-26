@@ -14,9 +14,9 @@ export const Testimonials: React.FC<TestimonialsProps> = ({ mode }) => {
 
   // LATAM Mode: Distinct rich colors already from the start!
   const latamColors = [
-    { bg: '#076818', text: '#FFFFFF', sub: 'rgba(255, 255, 255, 0.85)', quote: '#F6D332' },
+    { bg: '#076818', text: '#FFFFFF', sub: 'rgba(255, 255, 255, 0.85)', quote: 'rgba(255, 255, 255, 0.35)' },
     { bg: '#E85338', text: '#FFFFFF', sub: 'rgba(255, 255, 255, 0.85)', quote: '#F9F4EB' },
-    { bg: '#1E4BB8', text: '#FFFFFF', sub: 'rgba(255, 255, 255, 0.85)', quote: '#D4FF32' },
+    { bg: '#1E4BB8', text: '#FFFFFF', sub: 'rgba(255, 255, 255, 0.85)', quote: 'rgba(255, 255, 255, 0.35)' },
     { bg: '#EE9E18', text: '#121212', sub: '#2E2D2A', quote: '#121212' },
   ];
 
