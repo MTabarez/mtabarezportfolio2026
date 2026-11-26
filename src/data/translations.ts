@@ -161,7 +161,7 @@ export const TRANSLATIONS = {
       sub: '',
     },
     work: {
-      title: 'Proyectos Seleccionados',
+      title: 'Proyectos destacados',
       sub: 'Casos reales de producción para marcas internacionales en plataformas enterprise, e-commerce multicurrency y flujos digitales de alto volumen.',
       viewCase: 'Ver caso',
       resultsHeading: 'Resultados Medibles y Mejoras Obtenidas',

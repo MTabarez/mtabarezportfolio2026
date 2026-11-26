@@ -172,7 +172,7 @@ export default function App() {
         <div
           className={`transition-colors duration-500 ${
             mode === 'latam'
-              ? 'bg-[#132f15] text-white border-y border-[#1a401d]'
+              ? 'bg-[#054f12] text-white border-y border-[#076818]'
               : 'bg-[#121212] text-white border-y border-[#121212]'
           }`}
         >

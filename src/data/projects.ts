@@ -38,7 +38,7 @@ export const PROJECTS: Project[] = [
     imageAlt: 'University of Virginia digital web portal and merchandise e-commerce store interface on laptop',
     layoutType: 'wide',
     accentColor: '#E57200',
-    latamColor: '#1a401d',
+    latamColor: '#076818',
     badge: 'Top Featured Case Study',
     clientUrl: 'https://tavanoteam.com/portfolio/university-of-virginia/',
     results: [

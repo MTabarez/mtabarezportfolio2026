@@ -95,7 +95,7 @@ export const CustomCursor: React.FC<CustomCursorProps> = ({ mode = 'internationa
         style={{
           background:
             mode === 'latam'
-              ? 'radial-gradient(circle, rgba(159, 175, 35, 0.72) 0%, rgba(26, 64, 29, 0.38) 55%, transparent 75%)'
+              ? 'radial-gradient(circle, rgba(159, 175, 35, 0.72) 0%, rgba(7, 104, 24, 0.38) 55%, transparent 75%)'
               : 'radial-gradient(circle, rgba(140, 140, 136, 0.32) 0%, rgba(18, 18, 18, 0.12) 55%, transparent 75%)',
           filter: 'blur(7px)',
         }}

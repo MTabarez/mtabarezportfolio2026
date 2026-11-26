@@ -74,9 +74,9 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
           {/* ==================================================== */}
           <div
             style={{
-              backgroundColor: isLatam ? latamBg : '#1A1A1A',
+              backgroundColor: isLatam ? latamBg : '#262626',
               color: '#FFFFFF',
-              borderColor: isLatam ? 'rgba(255, 255, 255, 0.16)' : 'rgba(255, 255, 255, 0.18)',
+              borderColor: isLatam ? 'rgba(255, 255, 255, 0.16)' : 'rgba(255, 255, 255, 0.14)',
             }}
             className="absolute inset-0 [backface-visibility:hidden] p-5 sm:p-8 rounded-[24px] sm:rounded-[32px] border flex flex-col justify-between shadow-lg select-none transition-all duration-300 group-hover:shadow-2xl group-hover:-translate-y-1"
           >
@@ -128,9 +128,9 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
           {/* ==================================================== */}
           <div
             style={{
-              backgroundColor: isLatam ? latamBg : '#141414',
+              backgroundColor: isLatam ? latamBg : '#222222',
               color: '#FFFFFF',
-              borderColor: 'rgba(255, 255, 255, 0.25)',
+              borderColor: 'rgba(255, 255, 255, 0.22)',
             }}
             className="sm:hidden absolute inset-0 [backface-visibility:hidden] [transform:rotateY(180deg)] p-5 rounded-[24px] border flex flex-col justify-between shadow-2xl overflow-y-auto select-none"
           >
@@ -301,7 +301,7 @@ export const Services: React.FC<ServicesProps> = ({ mode, onContactClick }) => {
           </div>
 
           {/* Service 01: UX / UI Design */}
-          {renderServiceCard(coreServices[0], 0, '#1a401d')}
+          {renderServiceCard(coreServices[0], 0, '#076818')}
 
           {/* Service 02: Web Design & Themes */}
           {renderServiceCard(coreServices[1], 1, '#E85338')}

@@ -11,13 +11,13 @@ export const WordHoverEffect: React.FC<WordHoverEffectProps> = ({ mode }) => {
   const t = getTranslation(mode);
 
   const words = mode === 'latam' ? [
-    { text: 'Diseño', intlColor: 'var(--text-primary)', latamColor: '#1a401d' },
+    { text: 'Diseño', intlColor: 'var(--text-primary)', latamColor: '#076818' },
     { text: 'Experiencia', intlColor: '#484744', latamColor: '#E85338' },
     { text: 'Interfaz', intlColor: 'var(--text-primary)', latamColor: '#1E4BB8' },
     { text: 'Interacción', intlColor: '#6B6A66', latamColor: '#EE9E18' },
     { text: 'Sistemas', intlColor: 'var(--text-primary)', latamColor: '#F6D332' },
   ] : [
-    { text: 'Design', intlColor: 'var(--text-primary)', latamColor: '#1a401d' },
+    { text: 'Design', intlColor: 'var(--text-primary)', latamColor: '#076818' },
     { text: 'Experience', intlColor: '#484744', latamColor: '#E85338' },
     { text: 'Interface', intlColor: 'var(--text-primary)', latamColor: '#1E4BB8' },
     { text: 'Interaction', intlColor: '#6B6A66', latamColor: '#EE9E18' },

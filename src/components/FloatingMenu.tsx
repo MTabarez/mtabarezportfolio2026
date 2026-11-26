@@ -107,7 +107,7 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({
         {/* Ambient glows: forest/gold in LATAM, subtle monochrome light in INTL */}
         <div
           className={`absolute -top-20 -right-20 w-72 h-72 rounded-full blur-3xl pointer-events-none transition-colors duration-500 ${
-            activeMode === 'latam' ? 'bg-[#1a401d]/65' : 'bg-white/[0.06]'
+            activeMode === 'latam' ? 'bg-[#076818]/65' : 'bg-white/[0.06]'
           }`}
         />
         <div
@@ -217,7 +217,7 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({
                     aria-pressed={activeMode === 'latam'}
                     className={`py-1.5 px-3 rounded-xl flex items-center justify-center gap-1.5 text-xs font-black uppercase tracking-wider transition-all cursor-pointer ${
                       activeMode === 'latam'
-                        ? 'bg-[#1a401d] text-white border border-white/20 shadow-md'
+                        ? 'bg-[#076818] text-white border border-white/20 shadow-md'
                         : 'text-white/70 hover:text-white'
                     }`}
                   >
@@ -236,7 +236,7 @@ export const FloatingMenu: React.FC<FloatingMenuProps> = ({
                   }}
                   className={`w-full py-3 px-4 rounded-xl bg-white/10 text-white flex items-center justify-center gap-2 transition-colors cursor-pointer text-xs font-bold shadow-xs ${
                     activeMode === 'latam'
-                      ? 'hover:bg-[#1a401d] hover:text-[#F6D332]'
+                      ? 'hover:bg-[#076818] hover:text-[#F6D332]'
                       : 'hover:bg-white hover:text-[#121212]'
                   }`}
                 >

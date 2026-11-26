@@ -150,7 +150,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                   <div
                     className={`w-8 h-8 rounded-xl flex items-center justify-center ${
                       isLatam
-                        ? 'bg-[#1a401d]/15 text-[#1a401d] dark:bg-[#9faf23]/20 dark:text-[#9faf23]'
+                        ? 'bg-[#076818]/15 text-[#076818] dark:bg-[#9faf23]/20 dark:text-[#9faf23]'
                         : 'bg-black/10 text-[#121212] dark:bg-white/15 dark:text-white'
                     }`}
                   >
@@ -199,7 +199,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
             {improvements && improvements.length > 0 && (
               <section>
                 <div className="flex items-center gap-2 mb-4">
-                  <span className={`w-2.5 h-2.5 rounded-full ${isLatam ? 'bg-[#1a401d] dark:bg-[#9faf23]' : 'bg-[var(--text-primary)]'}`} />
+                  <span className={`w-2.5 h-2.5 rounded-full ${isLatam ? 'bg-[#076818] dark:bg-[#9faf23]' : 'bg-[var(--text-primary)]'}`} />
                   <h3 className="text-xs font-bold uppercase tracking-widest text-[var(--text-secondary)]">
                     {t.work.improvementsHeading}
                   </h3>
@@ -213,7 +213,7 @@ export const CaseStudyModal: React.FC<CaseStudyModalProps> = ({ project, onClose
                       <span
                         className={`w-6 h-6 rounded-full text-xs font-bold flex items-center justify-center shrink-0 mt-0.5 ${
                           isLatam
-                            ? 'bg-[#1a401d] text-white dark:bg-[#9faf23] dark:text-[#121212]'
+                            ? 'bg-[#076818] text-white dark:bg-[#9faf23] dark:text-[#121212]'
                             : 'bg-[#121212] text-white dark:bg-[#F6F4EE] dark:text-[#121212]'
                         }`}
                       >

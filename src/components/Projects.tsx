@@ -77,18 +77,7 @@ export const Projects: React.FC<ProjectsProps> = ({ mode }) => {
                   {isLatam && PROJECTS[0].summaryEs ? PROJECTS[0].summaryEs : PROJECTS[0].summary}
                 </p>
 
-                <div className="mt-8 pt-6 border-t border-white/20 flex flex-wrap items-center justify-between gap-4">
-                  <div className="flex flex-wrap gap-2">
-                    {(isLatam && PROJECTS[0].deliverablesEs ? PROJECTS[0].deliverablesEs : PROJECTS[0].deliverables).slice(0, 3).map((d) => (
-                      <span
-                        key={d}
-                        className="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-white"
-                      >
-                        {d}
-                      </span>
-                    ))}
-                  </div>
-
+                <div className="mt-8 flex items-center">
                   <MagneticPillButton
                     onClick={() => setSelectedProject(PROJECTS[0])}
                     variant={mode === 'latam' ? 'latam-accent' : 'accent'}
@@ -136,10 +125,7 @@ export const Projects: React.FC<ProjectsProps> = ({ mode }) => {
                     </p>
                   </div>
 
-                  <div className="mt-8 pt-6 border-t border-[var(--card-border)] flex items-center justify-between">
-                    <span className="text-xs font-semibold text-[var(--text-secondary)]">
-                      SuiteCommerce & 3D Configurator
-                    </span>
+                  <div className="mt-8 flex items-center">
                     <MagneticPillButton
                       onClick={() => setSelectedProject(PROJECTS[1])}
                       variant={mode === 'latam' ? 'latam' : 'primary'}
@@ -158,7 +144,7 @@ export const Projects: React.FC<ProjectsProps> = ({ mode }) => {
                 data-cursor="view"
                 onClick={() => setSelectedProject(PROJECTS[2])}
                 style={{
-                  backgroundColor: mode === 'latam' ? '#1a401d' : '#141414',
+                  backgroundColor: mode === 'latam' ? '#076818' : '#141414',
                   color: '#FFFFFF',
                 }}
                 className="lg:col-span-5 group rounded-[36px] sm:rounded-[44px] border border-[var(--card-border)] overflow-hidden shadow-lg hover:shadow-2xl transition-all duration-300 hover:-translate-y-1.5 cursor-pointer flex flex-col justify-between p-8 sm:p-10"
@@ -199,24 +185,9 @@ export const Projects: React.FC<ProjectsProps> = ({ mode }) => {
                   <p className="mt-2 text-sm text-white/80 leading-relaxed line-clamp-3">
                     {isLatam && PROJECTS[2].summaryEs ? PROJECTS[2].summaryEs : PROJECTS[2].summary}
                   </p>
-
-                  {/* Project tags just like other cases */}
-                  <div className="mt-5 flex flex-wrap gap-2">
-                    {(isLatam && PROJECTS[2].deliverablesEs ? PROJECTS[2].deliverablesEs : PROJECTS[2].deliverables).slice(0, 3).map((d) => (
-                      <span
-                        key={d}
-                        className="text-xs font-semibold px-3 py-1 rounded-full bg-white/15 backdrop-blur-xs text-white"
-                      >
-                        {d}
-                      </span>
-                    ))}
-                  </div>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-white/15 flex items-center justify-between">
-                  <span className="text-xs font-semibold text-white/70">
-                    NetSuite SuiteCommerce B2B
-                  </span>
+                <div className="mt-8 flex items-center">
                   <MagneticPillButton
                     onClick={() => setSelectedProject(PROJECTS[2])}
                     variant={mode === 'latam' ? 'latam-accent' : 'accent'}
@@ -251,12 +222,6 @@ export const Projects: React.FC<ProjectsProps> = ({ mode }) => {
 
               <div className="lg:col-span-7 p-8 sm:p-12 md:p-14 flex flex-col justify-between">
                 <div>
-                  <div className="flex items-center justify-between mb-4">
-                    <span className="text-xs font-semibold text-[var(--accent-main)]">
-                      {PROJECTS[3].year}
-                    </span>
-                  </div>
-
                   <h3 className="text-3xl sm:text-4xl font-extrabold tracking-tight text-[var(--text-primary)] group-hover:text-[var(--accent-main)] transition-colors">
                     {isLatam && PROJECTS[3].titleEs ? PROJECTS[3].titleEs : PROJECTS[3].title}
                   </h3>
@@ -268,18 +233,7 @@ export const Projects: React.FC<ProjectsProps> = ({ mode }) => {
                   </p>
                 </div>
 
-                <div className="mt-8 pt-6 border-t border-[var(--card-border)] flex items-center justify-between">
-                  <div className="flex flex-wrap gap-2">
-                    {(isLatam && PROJECTS[3].deliverablesEs ? PROJECTS[3].deliverablesEs : PROJECTS[3].deliverables).slice(0, 3).map((d) => (
-                      <span
-                        key={d}
-                        className="text-xs font-semibold px-3 py-1 rounded-full bg-[var(--bg-main)] text-[var(--text-primary)] font-semibold"
-                      >
-                        {d}
-                      </span>
-                    ))}
-                  </div>
-
+                <div className="mt-8 flex items-center">
                   <MagneticPillButton
                     onClick={() => setSelectedProject(PROJECTS[3])}
                     variant={mode === 'latam' ? 'latam' : 'primary'}

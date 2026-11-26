@@ -27,7 +27,7 @@
     --hero-sticker-bg: #121212;
     --hero-sticker-text: #FFFFFF;
     --nav-bg: rgba(246, 244, 238, 0.94);
-    --nav-scrolled-bg: rgba(246, 244, 238, 0.90);
+    --nav-scrolled-bg: rgba(246, 244, 238, 0.82);
     --footer-bg: #121212;
     --footer-text: #F6F4EE;
     --footer-card-bg: #1A1A1A;
@@ -40,7 +40,7 @@
     --max-content-width: 1440px;
   }
 
-  /* LATAM Visual Mode: Clean #f2f2f2 background, deep forest green #1a401d and solid Latin American accent blocks */
+  /* LATAM Visual Mode: Clean #f2f2f2 background, vibrant #076818 site green, and #1a401d reserved exclusively for the footer */
   [data-mode="latam"] {
     --bg-main: #f2f2f2;
     --text-primary: #141312;
@@ -48,19 +48,19 @@
     --text-tertiary: #6B6861;
     --card-surface: #FFFFFF;
     --card-border: rgba(20, 19, 18, 0.12);
-    --card-hover-border: #1a401d;
-    --accent-main: #1a401d;
+    --card-hover-border: #076818;
+    --accent-main: #076818;
     --accent-contrast: #FFFFFF;
     --accent-secondary: #E85338;
     --accent-secondary-text: #FFFFFF;
-    --hero-sticker-bg: #1a401d;
+    --hero-sticker-bg: #076818;
     --hero-sticker-text: #F6D332;
     --nav-bg: rgba(242, 242, 242, 0.94);
-    --nav-scrolled-bg: rgba(242, 242, 242, 0.90);
+    --nav-scrolled-bg: rgba(242, 242, 242, 0.82);
     --footer-bg: #1a401d;
     --footer-text: #f2f2f2;
     --footer-card-bg: #143217;
-    --btn-primary-bg: #1a401d;
+    --btn-primary-bg: #076818;
     --btn-primary-text: #FFFFFF;
     --btn-primary-hover-bg: #9faf23;
     --btn-primary-hover-text: #121212;
@@ -81,8 +81,8 @@
     --accent-secondary-text: #1c1c1c;
     --hero-sticker-bg: #F6F4EE;
     --hero-sticker-text: #1c1c1c;
-    --nav-bg: rgba(28, 28, 28, 0.96);
-    --nav-scrolled-bg: rgba(28, 28, 28, 0.92);
+    --nav-bg: rgba(28, 28, 28, 0.94);
+    --nav-scrolled-bg: rgba(28, 28, 28, 0.82);
     --footer-bg: #141414;
     --footer-text: #F6F4EE;
     --footer-card-bg: #1f1f1f;
@@ -99,9 +99,9 @@
     --accent-secondary: #E85338;
     --accent-secondary-text: #FFFFFF;
     --card-hover-border: #9faf23;
-    --hero-sticker-bg: #1a401d;
+    --hero-sticker-bg: #076818;
     --hero-sticker-text: #F6D332;
-    --nav-scrolled-bg: rgba(20, 44, 22, 0.92);
+    --nav-scrolled-bg: rgba(20, 36, 22, 0.82);
     --footer-bg: #1a401d;
     --footer-text: #F6F4EE;
     --footer-card-bg: #143217;
